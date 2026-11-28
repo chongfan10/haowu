@@ -1,30 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
-    // 1. 初始化与数据缓存 (性能优化)
+    // 1. 初始化与数据缓存
     // ==========================================
     const mainData = window.parseGoodsData(window.goodsData || '');
     const specialData = window.parseSpecialData(window.specialData || '');
     const database = [...mainData, ...specialData];
     
-    // 缓存全局统计数据，避免每次点击都重新遍历计算
     const globalStats = {
         categories: new Set(),
         platforms: {},
-        recs: { 'UP主推荐': 0, '粉丝推荐': 0, '粉丝自产': 0 }
+        // 🌟 核心修复：完全对齐键名为 'UP主推荐' 和 '粉丝分享/反馈'
+        recs: { 'UP主推荐': 0, '粉丝分享/反馈': 0 }
     };
 
     database.forEach(ep => {
         ep.items.forEach(item => {
-            // 分类统计
             if (item.category) globalStats.categories.add(item.category);
             
-            // 推荐人统计 (转小写，修复原代码大小写不匹配导致统计为0的问题)
+            // 🌟 核心修复：只要包含这些关键字，就归入对应统计
             const recStr = (item.rec || '').toLowerCase();
-            if (recStr.includes('up') || recStr.includes('推荐')) globalStats.recs['UP主推荐']++;
-            else if (recStr.includes('自产')) globalStats.recs['粉丝自产']++;
-            else if (recStr.includes('粉丝')) globalStats.recs['粉丝推荐']++;
+            if (recStr.includes('up') || recStr.includes('主推荐')) {
+                globalStats.recs['UP主推荐']++;
+            } else if (recStr.includes('粉丝') || recStr.includes('反馈') || recStr.includes('分享') || recStr.includes('自产')) {
+                globalStats.recs['粉丝分享/反馈']++;
+            }
 
-            // 平台统计
             let p = item.platform;
             if (p && !['无', '未提及', '未提及平台'].includes(p)) {
                 if (p.includes('拼多多') || p.includes('PDD')) p = '拼多多';
@@ -39,15 +39,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const allCategories = [...globalStats.categories].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+    
+    // 获取正片期数
+    const allMainEpisodes = database.filter(ep => ep.episode.includes('期'));
+    
+    // 每 10 期为一组
+    const groupSize = 10;
+    const episodeGroups = [];
+    for (let i = 0; i < allMainEpisodes.length; i += groupSize) {
+        const end = Math.min(i + groupSize, allMainEpisodes.length);
+        const startEpName = allMainEpisodes[i].episode;
+        const endEpName = allMainEpisodes[end - 1].episode;
+        
+        const cleanStart = startEpName.replace(/\(.*?\)/g, '');
+        const cleanEnd = endEpName.replace(/\(.*?\)/g, '');
 
-    // 状态变量
+        episodeGroups.push({
+            label: `${cleanStart} - ${cleanEnd}`,
+            startIndex: i,
+            endIndex: end - 1
+        });
+    }
+
     let currentMainTab = 'main'; 
     let currentMode = 'episode', currentEpisode = 'all', currentCategory = 'all', searchKeyword = '';
     let currentPage = 1;
+    let currentGroupRange = episodeGroups.length > 0 ? (episodeGroups.length - 1).toString() : 'all'; 
+
     const itemsPerPage = 24;
 
-    // DOM 元素
     const mainTabs = document.getElementById('mainTabs');
+    const groupNavArea = document.getElementById('groupNavArea');
     const fixedNavArea = document.getElementById('fixedNavArea');
     const mainNav = document.getElementById('mainNav');
     const cardGrid = document.getElementById('cardGrid');
@@ -83,9 +105,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderRecStats() {
         let html = '';
+        // 🌟 核心修复：渲染时读取对齐后的键名
         if (globalStats.recs['UP主推荐'] > 0) html += `<div class="rec-badge">UP主推荐 <b>${globalStats.recs['UP主推荐']}</b></div>`;
-        if (globalStats.recs['粉丝推荐'] > 0) html += `<div class="rec-badge">粉丝推荐 <b>${globalStats.recs['粉丝推荐']}</b></div>`;
-        if (globalStats.recs['粉丝自产'] > 0) html += `<div class="rec-badge">粉丝自产 <b>${globalStats.recs['粉丝自产']}</b></div>`;
+        if (globalStats.recs['粉丝分享/反馈'] > 0) html += `<div class="rec-badge">粉丝分享/反馈 <b>${globalStats.recs['粉丝分享/反馈']}</b></div>`;
         recStats.innerHTML = html;
     }
 
@@ -103,6 +125,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 渲染下拉框
+    function renderGroupNav() {
+        if (currentMainTab === 'main' && currentMode === 'episode' && episodeGroups.length > 1) {
+            groupNavArea.style.display = 'flex';
+            
+            let optionsHtml = '';
+            for (let i = episodeGroups.length - 1; i >= 0; i--) {
+                const g = episodeGroups[i];
+                optionsHtml += `<option value="${i}" ${currentGroupRange === i.toString() ? 'selected' : ''}>${g.label}</option>`;
+            }
+
+            groupNavArea.innerHTML = `
+                <div class="group-nav-wrapper">
+                    <select id="groupSelect" class="group-select">
+                        <option value="all" ${currentGroupRange === 'all' ? 'selected' : ''}>全部期数</option>
+                        ${optionsHtml}
+                    </select>
+                </div>
+            `;
+            
+            const groupSelect = document.getElementById('groupSelect');
+            if (groupSelect) {
+                groupSelect.addEventListener('change', (e) => {
+                    currentGroupRange = e.target.value;
+                    renderNav();
+                });
+            }
+        } else {
+            groupNavArea.style.display = 'none';
+            groupNavArea.innerHTML = '';
+        }
+    }
+
     function renderFixedBtn() {
         fixedNavArea.innerHTML = `<button class="btn-base" id="toggleModeBtn" title="切换模式">${window.icons.arrow}</button>`;
     }
@@ -116,11 +171,30 @@ document.addEventListener('DOMContentLoaded', () => {
         let html = '';
         
         if (currentMode === 'episode') {
-            const totalCount = tabEpisodes.reduce((s, e) => s + e.items.length, 0);
-            html += `<button class="btn-base ${currentEpisode === 'all' ? 'active' : ''}" data-val="all">全部 (${totalCount})</button>`;
-            [...tabEpisodes].reverse().forEach(ep => {
-                html += `<button class="btn-base ${currentEpisode === ep.episode ? 'active' : ''}" data-val="${ep.episode}">${ep.episode} (${ep.items.length})</button>`;
-            });
+            if (currentMainTab === 'main') {
+                let episodesToRender = [];
+                if (currentGroupRange !== 'all') {
+                    const group = episodeGroups[parseInt(currentGroupRange)];
+                    episodesToRender = allMainEpisodes.slice(group.startIndex, group.endIndex + 1);
+                } else {
+                    episodesToRender = [...allMainEpisodes];
+                }
+                
+                episodesToRender.reverse();
+
+                const totalCount = episodesToRender.reduce((s, e) => s + e.items.length, 0);
+                html += `<button class="btn-base ${currentEpisode === 'all' ? 'active' : ''}" data-val="all">本段全部 (${totalCount})</button>`;
+                
+                episodesToRender.forEach(ep => {
+                    html += `<button class="btn-base ${currentEpisode === ep.episode ? 'active' : ''}" data-val="${ep.episode}">${ep.episode} (${ep.items.length})</button>`;
+                });
+            } else {
+                const totalCount = tabEpisodes.reduce((s, e) => s + e.items.length, 0);
+                html += `<button class="btn-base ${currentEpisode === 'all' ? 'active' : ''}" data-val="all">全部 (${totalCount})</button>`;
+                tabEpisodes.forEach(ep => {
+                    html += `<button class="btn-base ${currentEpisode === ep.episode ? 'active' : ''}" data-val="${ep.episode}">${ep.episode} (${ep.items.length})</button>`;
+                });
+            }
         } else {
             const itemsToCount = currentEpisode === 'all' ? tabItems : (tabEpisodes.find(ep => ep.episode === currentEpisode)?.items || []);
             html += `<button class="btn-base ${currentCategory === 'all' ? 'active' : ''}" data-val="all">全部分类 (${itemsToCount.length})</button>`;
@@ -299,7 +373,13 @@ document.addEventListener('DOMContentLoaded', () => {
         currentMainTab = btn.getAttribute('data-tab');
         currentMode = 'episode'; currentEpisode = 'all'; currentCategory = 'all'; searchKeyword = '';
         currentPage = 1; searchInput.value = ''; clearSearchBtn.classList.remove('show');
-        renderTopTabs(); renderNav(); renderCards();
+        currentGroupRange = episodeGroups.length > 0 ? (episodeGroups.length - 1).toString() : 'all'; 
+        
+        renderTopTabs(); 
+        renderGroupNav();
+        renderFixedBtn(); 
+        renderNav(); 
+        renderCards();
     });
 
     fixedNavArea.addEventListener('click', (e) => {
@@ -307,7 +387,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btn && btn.id === 'toggleModeBtn') {
             currentMode = currentMode === 'episode' ? 'category' : 'episode';
             currentEpisode = 'all'; currentCategory = 'all'; currentPage = 1;
-            renderNav(); mainNav.scrollTo({ left: 0, behavior: 'smooth' });
+            renderGroupNav();
+            renderNav(); 
+            mainNav.scrollTo({ left: 0, behavior: 'smooth' });
         }
     });
 
@@ -328,7 +410,21 @@ document.addEventListener('DOMContentLoaded', () => {
             if (currentMode !== 'episode') { currentMode = 'episode'; }
             currentEpisode = targetEp; currentCategory = 'all'; searchKeyword = '';
             currentPage = 1; searchInput.value = ''; clearSearchBtn.classList.remove('show');
-            renderNav(); renderCards();
+            
+            if (currentMainTab === 'main') {
+                for (let i = 0; i < episodeGroups.length; i++) {
+                    const group = episodeGroups[i];
+                    if (allMainEpisodes.slice(group.startIndex, group.endIndex + 1).some(ep => ep.episode === targetEp)) {
+                        currentGroupRange = i.toString();
+                        break;
+                    }
+                }
+            }
+
+            renderGroupNav();
+            renderFixedBtn(); 
+            renderNav(); 
+            renderCards();
             setTimeout(() => {
                 const activeNavBtn = mainNav.querySelector('.active');
                 if (activeNavBtn) {
@@ -339,7 +435,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return; 
         }
 
-        // 只有成功加载的真实图片才允许点击放大
         if (e.target.tagName === 'IMG' && e.target.classList.contains('preview-trigger')) {
             const previewImg = document.getElementById('previewImg');
             const imgPreviewModal = document.getElementById('imagePreviewModal');
@@ -372,14 +467,12 @@ document.addEventListener('DOMContentLoaded', () => {
         renderCards(); searchInput.focus();
     });
 
-    // 导航栏拖拽逻辑
     let isDown = false, startX, scrollLeft;
     mainNav.addEventListener('mousedown', (e) => { isDown = true; mainNav.style.cursor = 'grabbing'; startX = e.pageX - mainNav.offsetLeft; scrollLeft = mainNav.scrollLeft; });
     mainNav.addEventListener('mouseleave', () => { isDown = false; mainNav.style.cursor = 'grab'; });
     mainNav.addEventListener('mouseup', () => { isDown = false; mainNav.style.cursor = 'grab'; });
     mainNav.addEventListener('mousemove', (e) => { if (isDown) { e.preventDefault(); mainNav.scrollLeft = scrollLeft - (e.pageX - mainNav.offsetLeft - startX) * 2; } });
 
-    // 预览图片弹窗关闭逻辑
     document.getElementById('closePreviewBtn').addEventListener('click', () => { 
         const imgPreviewModal = document.getElementById('imagePreviewModal');
         const previewImg = document.getElementById('previewImg');
@@ -391,12 +484,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target === imgPreviewModal) { imgPreviewModal.classList.remove('show'); setTimeout(() => { previewImg.src = ''; }, 300); } 
     });
 
-    // 回到顶部逻辑
     const backToTopBtn = document.getElementById('backToTop');
     window.addEventListener('scroll', () => backToTopBtn.classList.toggle('show', window.scrollY > 300));
     backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // 免责声明逻辑
     const modal = document.getElementById('disclaimerModal');
     const closeModal = () => modal.classList.remove('show');
     if (!localStorage.getItem('hasReadDisclaimer')) setTimeout(() => modal.classList.add('show'), 300);
@@ -411,6 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPlatformStats();
     renderRecStats();
     renderTopTabs();
+    renderGroupNav();
     renderFixedBtn();
     renderNav();
     renderCards();

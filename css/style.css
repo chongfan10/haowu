@@ -24,17 +24,12 @@ body {
 .btn-base:active { box-shadow: inset 4px 4px 8px var(--s-dark), inset -4px -4px 8px var(--s-light); }
 
 /* ==========================================
-   2. 头部区域 (全新布局)
+   2. 头部区域
    ========================================== */
 header { margin-bottom: 20px; }
 
 .header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 16px;
 }
 
 .title-area h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; letter-spacing: 0.5px; }
@@ -47,7 +42,6 @@ header { margin-bottom: 20px; }
 .disclaimer-btn { display: flex; align-items: center; gap: 6px; padding: 12px 18px; border-radius: 25px; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .disclaimer-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
-/* 搜索框伸缩效果 */
 .search-input-wrapper { position: relative; width: 140px; transition: width 0.3s ease; }
 .search-input-wrapper:focus-within, .search-input-wrapper:hover { width: 240px; }
 .search-input-wrapper input { 
@@ -62,55 +56,71 @@ header { margin-bottom: 20px; }
 .search-btn { width: 46px; height: 46px; border-radius: 50%; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
 .search-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
-/* 🌟 底部统计栏排版 */
 .header-bottom {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    background: rgba(255, 255, 255, 0.4);
-    padding: 12px 20px;
-    border-radius: 16px;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.4); padding: 12px 20px; border-radius: 16px;
     box-shadow: inset 2px 2px 5px var(--s-dark), inset -2px -2px 5px var(--s-light);
 }
-
 .platform-stats { display: flex; gap: 16px; align-items: center; }
 .stat-item { display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.2s; cursor: pointer; }
 .stat-item:hover { transform: translateY(-2px); }
 .stat-item img { width: 32px; height: 32px; border-radius: 8px; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); object-fit: contain; }
 .stat-item .stat-num { font-size: 12px; font-weight: 700; color: var(--text); }
-
-.stats-divider {
-    width: 1px;
-    height: 30px;
-    background: rgba(195, 203, 216, 0.6);
-    margin: 0 10px;
-}
-
+.stats-divider { width: 1px; height: 30px; background: rgba(195, 203, 216, 0.6); margin: 0 10px; }
 .rec-stats { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .rec-badge {
-    background: var(--bg);
-    color: var(--sub);
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: 2px 2px 5px var(--s-dark), -2px -2px 5px var(--s-light);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    background: var(--bg); color: var(--sub); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600;
+    box-shadow: 2px 2px 5px var(--s-dark), -2px -2px 5px var(--s-light); display: flex; align-items: center; gap: 6px;
 }
 .rec-badge b { color: var(--accent); font-size: 14px; }
 
 /* ==========================================
-   3. 顶层分类 Tab
+   3. 导航行 (正片/补充 Tab + 分组下拉框)
    ========================================== */
-.main-tabs { display: flex; gap: 30px; margin-bottom: 10px; padding-left: 10px; border-bottom: 1px solid rgba(195, 203, 216, 0.4); }
+.header-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid rgba(195, 203, 216, 0.4);
+    margin-bottom: 10px;
+}
+
+.main-tabs { display: flex; gap: 30px; padding-left: 10px; }
 .main-tabs button { background: none; border: none; font-size: 18px; font-weight: 700; color: var(--sub); padding: 10px 5px 15px 5px; cursor: pointer; position: relative; transition: color 0.2s; }
 .main-tabs button:hover { color: var(--text); }
 .main-tabs button.active { color: var(--accent); }
 .main-tabs button.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 4px; background: var(--accent); border-radius: 4px 4px 0 0; animation: slideIn 0.3s ease; }
 @keyframes slideIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* 🌟 右置的分组下拉框 */
+.group-nav-area { display: flex; align-items: center; padding-bottom: 8px; margin-right: 10px; }
+.group-nav-wrapper { position: relative; display: inline-block; }
+.group-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--bg);
+    border: none;
+    padding: 8px 32px 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    outline: none;
+    box-shadow: 4px 4px 8px var(--s-dark), -4px -4px 8px var(--s-light);
+    transition: all 0.2s;
+}
+.group-select:hover { color: var(--accent); }
+.group-nav-wrapper::after {
+    content: '▼';
+    font-size: 10px;
+    color: var(--sub);
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
 
 /* ==========================================
    4. 导航栏
@@ -127,42 +137,31 @@ nav::-webkit-scrollbar { display: none; }
 nav button { flex-shrink: 0; padding: 10px 24px; border-radius: 8px; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
 nav button.active { color: var(--accent); background: #f4f7fb; box-shadow: inset 2px 2px 5px var(--s-dark), inset -2px -2px 5px var(--s-light), 0 0 0 2px #ffffff; font-weight: bold; }
 
-/* ==========================================
-   5. 标准卡片列表
-   ========================================== */
+/* 后面的样式保持不变 (卡片、弹窗等) */
+/* 此处省略重复的卡片、分页、弹窗、移动端适配代码，保持不变即可 */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding-bottom: 30px; }
 .card { background: var(--bg); border-radius: var(--radius); padding: 16px; box-shadow: 6px 6px 14px var(--s-dark), -6px -6px 14px var(--s-light); display: flex; flex-direction: column; position: relative; transition: all 0.2s; }
 .card:hover { transform: translateY(-3px); box-shadow: 8px 8px 16px var(--s-dark), -8px -8px 16px var(--s-light); }
-
-/* 图片容器 */
 .card-image-wrapper { width: 100%; height: 180px; border-radius: 12px; overflow: hidden; margin-bottom: 16px; background: #dce4f0; position: relative; display: flex; justify-content: center; align-items: center; }
 .card-image-wrapper img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.3s; width: 100%; height: 100%; cursor: pointer; }
 .card:hover .card-image-wrapper img { transform: scale(1.05); }
-
-/* 源头厂家标识 */
 .source-badge { position: absolute; top: 8px; left: 8px; background: linear-gradient(135deg, #ff6b6b, #ee5253); color: #fff; font-size: 12px; font-weight: bold; padding: 4px 8px; border-radius: 8px; z-index: 10; box-shadow: 2px 2px 6px rgba(238, 82, 83, 0.4); letter-spacing: 1px; }
-
 .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; background: linear-gradient(135deg, #dce4f0, #e5ebf4); color: var(--sub); font-size: 14px; font-weight: 500; box-shadow: inset 4px 4px 8px var(--s-dark), inset -4px -4px 8px var(--s-light); }
 .img-placeholder svg { width: 32px; height: 32px; fill: currentColor; opacity: 0.6; }
-
 .card-tags { position: absolute; top: 24px; right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 10; }
 .tag { font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 600; box-shadow: 2px 2px 5px rgba(0,0,0,0.08); backdrop-filter: blur(4px); }
 .tag.category { background: rgba(220, 228, 240, 0.9); color: var(--tag-text); }
 .tag.episode { background: rgba(255, 255, 255, 0.9); color: var(--sub); border: 1px solid rgba(195, 203, 216, 0.3); }
 .tag.rec { background: rgba(252, 235, 210, 0.9); color: var(--tag-rec-text); }
-
 .tag.episode.btn-episode { cursor: pointer; font-family: inherit; transition: all 0.2s ease; outline: none; }
 .tag.episode.btn-episode:hover { background: rgba(243, 156, 18, 0.1); color: var(--accent); border-color: var(--accent); transform: scale(1.05); }
 .tag.episode.btn-episode:active { transform: scale(0.95); }
-
 .card-content { padding: 0 8px 8px 8px; display: flex; flex-direction: column; flex-grow: 1; }
 .card-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
 .card-title { font-size: 18px; font-weight: 600; line-height: 1.4; flex: 1; word-break: break-all; }
 .card-price { color: var(--text); font-size: 14px; font-weight: 700; text-align: right; max-width: 50%; word-break: break-all; }
 .card-desc { font-size: 13px; color: var(--sub); margin-bottom: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
 .brand-text { user-select: text; -webkit-user-select: text; cursor: text; }
-
 .card-comment { font-size: 13px; color: var(--text); background: rgba(220, 228, 240, 0.4); padding: 8px 12px; border-radius: 8px; margin-bottom: 16px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 44px; }
 .highlight { color: var(--accent); font-weight: bold; }
 .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 1px solid rgba(195, 203, 216, 0.4); padding-top: 12px; margin-top: auto; }
@@ -171,10 +170,6 @@ nav button.active { color: var(--accent); background: #f4f7fb; box-shadow: inset
 .card-link:hover { color: var(--accent); }
 .card-link.disabled { color: var(--sub); pointer-events: none; opacity: 0.6; }
 .card-link svg { width: 14px; height: 14px; fill: currentColor; }
-
-/* ==========================================
-   5.1 特别补充 极简列表
-   ========================================== */
 .special-list-wrapper { display: flex; flex-direction: column; gap: 15px; padding-bottom: 80px; grid-column: 1 / -1; }
 .special-item { background: var(--bg); border-radius: 12px; padding: 16px 24px; box-shadow: 4px 4px 10px var(--s-dark), -4px -4px 10px var(--s-light); display: flex; justify-content: space-between; align-items: center; transition: transform 0.2s; }
 .special-item:hover { transform: translateY(-2px); }
@@ -188,10 +183,6 @@ nav button.active { color: var(--accent); background: #f4f7fb; box-shadow: inset
 .special-link-btn.video-btn { background: rgba(44, 62, 80, 0.08); color: var(--text); }
 .special-link-btn.video-btn:hover { background: var(--text); color: #fff; }
 .special-no-link { color: var(--sub); font-size: 13px; padding: 6px 12px; background: rgba(220, 228, 240, 0.5); border-radius: 20px; white-space: nowrap; }
-
-/* ==========================================
-   5.2 分页器
-   ========================================== */
 .pagination { display: flex; justify-content: center; align-items: center; gap: 8px; padding-bottom: 80px; flex-wrap: wrap; }
 .page-btn { min-width: 40px; height: 40px; padding: 0 12px; border-radius: 10px; border: none; background: var(--bg); color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 4px 4px 8px var(--s-dark), -4px -4px 8px var(--s-light); transition: all 0.2s; display: flex; justify-content: center; align-items: center; }
 .page-btn:hover { color: var(--accent); }
@@ -199,10 +190,6 @@ nav button.active { color: var(--accent); background: #f4f7fb; box-shadow: inset
 .page-btn.active { color: var(--accent); background: #f4f7fb; box-shadow: inset 2px 2px 5px var(--s-dark), inset -2px -2px 5px var(--s-light), 0 0 0 2px #ffffff; font-weight: bold; cursor: default; }
 .page-btn:disabled { color: var(--sub); opacity: 0.4; cursor: not-allowed; box-shadow: none; background: transparent; }
 .page-ellipsis { color: var(--sub); font-weight: bold; padding: 0 4px; }
-
-/* ==========================================
-   6. 空状态 & 弹窗 & 回到顶部
-   ========================================== */
 .empty-state { grid-column: 1 / -1; text-align: center; color: var(--sub); padding: 60px 20px; font-size: 16px; background: var(--bg); border-radius: var(--radius); box-shadow: inset 6px 6px 14px var(--s-dark), inset -6px -6px 14px var(--s-light); animation: pulse 1.5s infinite; }
 @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
 .modal-overlay { position: fixed; inset: 0; background: rgba(229, 235, 244, 0.7); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; visibility: hidden; transition: all 0.3s; }
@@ -237,8 +224,6 @@ nav button.active { color: var(--accent); background: #f4f7fb; box-shadow: inset
 @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 768px) {
     body { padding: 12px; }
-    
-    /* 手机端头部改为纵向排列 */
     .header-top { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 12px; }
     .title-area h1 { font-size: 22px; margin-bottom: 6px; }
     .video-link-area { font-size: 12px; }
@@ -250,18 +235,22 @@ nav button.active { color: var(--accent); background: #f4f7fb; box-shadow: inset
     .search-btn { width: 38px; height: 38px; order: 2; }
     .disclaimer-btn { order: 3; padding: 8px 12px; font-size: 12px; width: 100%; justify-content: center; }
     
-    /* 手机端统计栏 */
     .header-bottom { padding: 10px; gap: 12px; justify-content: space-between; }
     .platform-stats { gap: 10px; }
     .stat-item img { width: 26px; height: 26px; }
     .stat-item .stat-num { font-size: 11px; }
-    .stats-divider { display: none; /* 手机端隐藏竖线，靠排版分隔 */ }
+    .stats-divider { display: none; }
     .rec-stats { width: 100%; justify-content: flex-start; gap: 8px; margin-top: 4px; border-top: 1px solid rgba(195, 203, 216, 0.3); padding-top: 10px; }
     .rec-badge { font-size: 11px; padding: 4px 8px; }
     .rec-badge b { font-size: 12px; }
 
-    .main-tabs { gap: 15px; margin-bottom: 5px; }
+    /* 🌟 手机端导航行 */
+    .header-nav-row { flex-wrap: wrap; gap: 10px; }
+    .main-tabs { gap: 15px; padding-left: 0; }
     .main-tabs button { font-size: 16px; padding: 8px 5px 12px 5px; }
+    
+    .group-nav-area { padding-bottom: 5px; margin-right: 0; }
+    .group-select { padding: 6px 26px 6px 12px; font-size: 13px; }
 
     .nav-wrapper { padding: 5px 0; margin-bottom: 10px; gap: 8px; }
     .fixed-nav-area button { padding: 8px 14px; min-height: 38px; }
@@ -270,22 +259,16 @@ nav button.active { color: var(--accent); background: #f4f7fb; box-shadow: inset
     .grid { grid-template-columns: 1fr; gap: 12px; padding-bottom: 20px; }
     .card { flex-direction: row; padding: 12px; gap: 12px; align-items: flex-start; }
     .card-image-wrapper { width: 100px; height: 100px; margin-bottom: 0; flex-shrink: 0; border-radius: 8px; }
-    
     .source-badge { font-size: 10px; padding: 2px 6px; top: 4px; left: 4px; border-radius: 4px; }
-
     .card-content { padding: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; overflow: hidden; }
-    
     .card-tags { position: static; display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px; margin-bottom: 2px; align-items: center; }
     .tag { font-size: 10px; padding: 2px 6px; box-shadow: none; backdrop-filter: none; }
     .tag.episode.btn-episode { border: 1px solid rgba(195, 203, 216, 0.5); }
-    
     .card-title-row { margin-bottom: 0; align-items: center; gap: 6px; }
     .card-title { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-price { font-size: 13px; max-width: none; }
-    
     .card-desc { font-size: 12px; margin-bottom: 0; -webkit-line-clamp: 1; }
     .card-comment { font-size: 12px; padding: 4px 8px; margin-bottom: 0; -webkit-line-clamp: 1; min-height: auto; }
-    
     .card-footer { padding-top: 6px; margin-top: auto; }
     .card-platform { font-size: 12px; }
     .card-link { font-size: 13px; padding: 2px 8px; border-radius: 6px; }
@@ -293,10 +276,8 @@ nav button.active { color: var(--accent); background: #f4f7fb; box-shadow: inset
     .special-item { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px; }
     .special-btn-group { width: 100%; flex-direction: row; justify-content: flex-end; }
     .special-link-btn { width: auto; padding: 6px 14px; font-size: 13px; }
-
     .pagination { padding-bottom: 60px; gap: 6px; }
     .page-btn { min-width: 34px; height: 34px; font-size: 14px; border-radius: 8px; }
-
     .modal-box { width: 95%; max-height: 90vh; }
     .modal-body { font-size: 14px; padding: 20px; }
     .modal-header { padding: 15px 20px; }
