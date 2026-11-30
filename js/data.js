@@ -1140,7 +1140,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 烘鞋器(便携)|向物|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=j5mYjDvV5C|images/ep75/b.webp|88|
 
-除湿机|欧井|家居日用|up推荐官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=t3iU00k6ty|images/ep75/c.webp|399-1525.44|规格：20l
+除湿机|欧井|家居日用|up推荐官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=t3iU00k6ty|images/ep75/c.webp|399-1525.44|第十六期提及；规格：20l
 
 卷纸|丽姿|洗护用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=efr3FydClS||4.01-102|
 
@@ -1530,34 +1530,203 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 洗衣液|家安|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=bK8WRnj5Qx|images/ep100/h.webp|31.9|
 
+第一百零一期|https://www.bilibili.com/video/BV1fsjn6eExh/
 
+拌面(泡面先生)|芯蒸呈官方旗舰店|速冻速食|UP推荐|抖音||||
 
+泡面(茄皇)|统一|速冻速食|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=o9RO682we2|images/ep101/a.webp|14|
 
+泡面|HUAWEIFANG|速冻速食|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=b4bvEpvmRw||8.8-69.7|
 
+蓝牙耳机(Q11)|魔声|3C数码|粉丝反馈官方下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=iH518KzZft|||
 
+全玻璃养生壶|九阳|厨房用具|粉丝推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=icgLG4YYQm|images/ep101/b.webp|399|
 
+溜娃神器(价格适中)|可爱可亲|母婴用品|粉丝推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=hKzAf21TZG|images/ep101/c.webp|155|可折叠
 
+溜娃神器(价格偏高)|凤凰|母婴用品|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=3G2weup4Sy|images/ep101/c1.webp|283|可折叠
 
+腰带(男士)|城市梵客皮带工厂|服饰内衣|UP推荐|抖音||images/ep101/d.webp|129.9|
 
+第一百零二期|https://www.bilibili.com/video/BV1xEjm6WE8s/
 
+抹茶|贵茶叶|即食代餐|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=TSyxDdZhel|images/ep102/a.webp|51.2|
 
+风扇灯|欧普|照明灯具|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=wMVKrWW4Zz|images/ep102/b.webp|348.78|
 
+雨伞|YQT&FJJ(洋蜻蜓)|家居日用|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=gAeuED6HHy||16.1-33|
 
+洗手液|利尔康|洗护用品|粉丝分享|淘宝|https://m.tb.cn/h.jLvtCIRcHTd0sn2|images/ep102/c.webp||
 
+手表表带|创信优|3C数码|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=fdWrgVb7ih||2.21-46.31|
 
+第一百零三期|https://www.bilibili.com/video/BV1sh756FE7h/
 
+唇膏|百肤邦|洗护用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=htSDA16Bdo|images/ep103/a.webp|11.8|
 
+洗面奶|吾相|洗护用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=ycPl9gQp5w|images/ep103/b.webp|19.9|包装升级
 
+身体乳|Care U海外专营店|洗护用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=dYSYGCqmqS|images/ep103/c.webp|69.9|海外产品，谨慎购买
 
+活页本|物几|办公家具|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=xp7TqB3uxd||5.8-19.8|
 
+水乳产品|小黄鸡的百宝口袋|洗护用品|粉丝分享|淘宝|https://m.tb.cn/h.jLETsNAXAwnapSK||0.88-232.94|清仓瑕疵产品
 
+饰品|旭平饰品|珠宝首饰|粉丝分享|淘宝|https://m.tb.cn/h.joIbntzHWfb0dXt||3.33-8771.6|不考虑材质
 
+打印店铺|湘印图文|办公家具|粉丝分享|淘宝|https://m.tb.cn/h.joIW5vNOLr1sx2c||9.8起|
 
+粘蝇板|阿狸日用|家居日用|粉丝分享官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=u3z98SAWsm|||
 
+挤膏器|丹三水杂货店|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=6PZYvEDH0j|images/ep103/d.webp|1.99|
 
+第一百零四期|https://www.bilibili.com/video/BV143TM6pEGC/
 
+苹果醋(饮料)|天地壹号|即食代餐|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Y2veMgHN8F|images/ep104/a.webp|19.9|
 
+苹果醋(0添加)|辛人和|即食代餐|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=kg3Q4MRNLu|images/ep104/b.webp|25.2|
 
+啤酒|青岛白啤|即食代餐|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=gQ8IJDP056|images/ep104/c.webp|39.39|
+
+啤酒|青岛白啤|即食代餐|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=gQ8IJDP056|images/ep104/c1.webp|78|
+
+格瓦斯(饮料)|秋林格瓦斯|即食代餐|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=JwJHF8oH7G||16.5-52.9|
+
+腰带(女士)|柔柔的笑|服饰内衣|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=kKrAW62uXh|images/ep104/d.webp|9.9|
+
+童装|幼棉光年童装|服饰内衣|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=ttza0RFZcc||19.9-325.99|
+
+泳镜(近视)|软艺无限运动专营店|运动户外|粉丝分享|淘宝|https://m.tb.cn/h.jKhaAhhYNIu0swr||118起|
+
+第一百零五期|https://www.bilibili.com/video/BV1aDMu6BEvg/
+
+鞋刷|妙邦家居自营店|洗护用品|粉丝分享|淘宝|https://m.tb.cn/h.jLwkWckoHJuceB5|images/ep105/a.webp|6.99|
+
+指甲油(价格适中)|漂亮的你美妆|美妆工具|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=uSrRythULk|images/ep105/b.webp|8.9|
+
+眼罩|如比仙|个人护理|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=XSy36jZeQP|images/ep105/c.webp|18.8|
+
+防晒口罩|义乌市色之彩日用品有限公司|洗护用品|粉丝反馈|1688|https://qr.1688.com/s/Rw0rYB4b||3.55-17.5|第四十六、八十四期提及
+
+蚊香液|润本|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Prs8QE8QjU|images/ep105/d.webp|7.9|
+
+手机壳(磁吸)|鼎鼎牛旗舰店|3C数码|粉丝分享|淘宝||||店铺下架
+
+手机壳(非磁吸)|臧否品牌店|3C数码|粉丝分享|淘宝|https://m.tb.cn/h.jJbocZwEGhbarFs|||8.71-16.5
+
+弹力裤(男士)|即墨区宝丽瑶服装厂|服饰内衣|粉丝分享官方下架|抖音||||
+
+电瓶车坐垫罩|官方国货甄选|家居日用|粉丝分享|淘宝||images/ep105/e.webp||
+
+第一百零六期|https://www.bilibili.com/video/BV14yN264En3/
+
+蟑螂药|世佳松彪|家居日用|粉丝分享|拼多多||images/ep106/a.webp||建议购买5g药勺+500ml喷壶
+
+午餐肉|淮河|休闲零食|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=R4vMP4usR7|images/ep106/b.webp|12.9|
+
+泡面|有你一面|速冻速食|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=RkYEpSl53a|||看那家店灵活力度大购买
+
+泡面(辣)|谷物基食品|速冻速食|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=RkYEpSl53a|images/ep106/c.webp|8.73|
+
+眼镜布|3M|家居日用|粉丝分享|拼多多||images/ep106/d.webp||
+
+除湿机|德业|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=bSxswg0N5G||557-3780|
+
+第一百零七期|https://www.bilibili.com/video/BV1miKz6kEdP/
+
+打火机|四喜打火机|家居日用|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=yRrMzaia6a|images/ep107/a.webp|9.6|
+
+立式插座|公牛|3C数码|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=4l8mzRoPo2|images/ep107/b.webp|63.9-159.9|
+
+指甲刀|THREE SEVEN 777|个人护理|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=X0urGzegMF||13.05-227.7|第九十五期提及
+
+迷你剃须刀|DOCO|个人护理|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=qg1Do5GQNH|images/ep79/d.webp|56.7|第七十九期提及
+
+雨伞|YQT&FJJ(洋蜻蜓)|家居日用|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=gAeuED6HHy||16.1-33|第一百零二期提及
+
+卷尺|德力西|家居日用|up推荐官方下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=17NzBZBowb|images/ep74/b.webp||第七十四期提及
+
+第一百零八期|https://www.bilibili.com/video/BV14dK463ER5/
+
+红薯|滇圣旗舰店|烹饪食材|粉丝分享官方下架|淘宝|https://m.tb.cn/h.jotK4VICMhzoKwd|||
+
+无花果干|鲁威健康零食企业店|休闲零食|粉丝分享|淘宝|https://m.tb.cn/h.jJ1EuwLdW5gbNqW|images/ep108/a.webp|15.33|
+
+核桃仁|张大嘴食品|休闲零食|粉丝分享|拼多多|https://m.tb.cn/h.jK7DkZHE5wYfPBE|images/ep108/b.webp|22.3|
+
+金枪鱼罐头(水浸)|一口海味|休闲零食|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=5vaTy7lcjS|images/ep108/c.webp|5.8|
+
+辣酱(油辣子)|川南|烹饪食材|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=lRVBNosImS|images/ep108/d.webp|13.98|
+
+辣酱(烧椒酱)|川娃子|烹饪食材|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=aXiFIQYaZe|images/ep108/d1.webp|9.8|
+
+辣酱(花椒芽)|韩塬金太阳调味品|烹饪食材|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=URGwVAvp7f|images/ep108/d2.webp|10.9|
+
+辣酱(香椿芽)|韩塬金太阳调味品|烹饪食材|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=URGwVAvp7f|images/ep108/d3.webp|10.9|
+
+第一百零九期|https://www.bilibili.com/video/BV1Dhga6qEmB/
+
+漱口杯|FaSoLal|洗护用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=QTTXzJzTDE|images/ep109/a.webp|13.9|
+
+全身镜|维佳框业旗舰店|家居日用|粉丝分享|淘宝|https://m.tb.cn/h.jJEb0Td95HcJtip|images/ep109/b.webp|61.5|
+
+瑜伽服|石狮市缔千供应链管理有限公司|健身器械|粉丝分享|1688|https://qr.1688.com/s/pWA0hLaO||12.3-39|源头工厂；代工：迪玛森、哈他、奥义、青鸟
+
+瑜伽服|宁波大树服饰有限公司企业店|健身器械|粉丝分享|淘宝|https://m.tb.cn/h.jpqHJws428AUm4T||33-227|
+
+睡衣(棉绸)|台州湾新区欧恬梦服装厂|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/DinyiVHZ||12-58.88|源头工厂；3件起订
+
+音响(电脑)|惠普(2111S)|3C数码|粉丝分享官方下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=0Hkz7Bqc1X|images/ep109/c.webp||
+
+菜刀|石字刀菜刀|厨房用具|粉丝分享|淘宝|https://m.tb.cn/h.jLm0jRl2HWmk4GM||118|
+
+海绵床垫|千厂万店|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=QL8cjHbbpM|images/ep67/b.webp|10.02|第六十七期提及
+
+第一百一十期|https://www.bilibili.com/video/BV1m73t69Eij/
+
+驱蚊液|润本|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Prs8QE8QjU|images/ep110/a.webp|16.9|
+
+打印小店|益好旗舰店|办公家具|粉丝分享|淘宝|https://m.tb.cn/h.jJwYisPuLCGE2HU|||洗照片、打印照片
+
+军训防晒霜(价格偏高)|理肤泉|洗护用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=zh757uZCUB|images/ep110/b.webp|23.69-399|
+
+床垫(宿舍)|三足鸟品牌家居自营|家居日用|粉丝分享|淘宝|https://m.tb.cn/h.jJwfQywMK1vvxMd|images/ep110/c.webp|50.4-535.2|
+
+第一百一十一期|https://www.bilibili.com/video/BV1LNgG69E3s/
+
+眼镜布|KX鑫科翔无尘布工厂|家居日用|粉丝分享|淘宝|https://m.tb.cn/h.jJD1Kz1nWBtfOpG||0.99-188.4|
+
+手机钢化膜|深圳市爱贴贴精密电子有限公司|3C数码|粉丝分享|1688|https://qr.1688.com/s/nKCfwE4s||3-15|
+
+手机壳(定制)|Lovely壳子铺|3C数码|粉丝分享|淘宝|https://m.tb.cn/h.jLNCWk9SO8vzC7N||8.9-54.4|
+
+手机壳|博蓓思旗舰店|3C数码|粉丝分享|淘宝|https://m.tb.cn/h.jq30QmrwLHqOz4b||12-23.3|
+
+抽水器(桶装水)|子路|家居日用|粉丝分享官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=23vdxNiauK|images/ep111/a.webp||产品升级
+
+理发器(老幼)|易简|个人护理|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=KzIp7UwGFO|images/ep111/b.webp|69.89|
+
+艾叶|八个大鸭梨|个人护理|粉丝反馈|淘宝|https://m.tb.cn/h.jLxVsyBx3hs6LuT|||单独一期提及
+
+藕粉||即食代餐|粉丝反馈|||||单独一期提及
+
+第一百一十二期|https://www.bilibili.com/video/BV1jmgA6PEBx/
+
+床帘(宿舍)|Medoga美朵嘉|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=u8petWgLjD||19-538|第八十六期提及
+
+四色笔中油笔|simbalion雄狮|办公家具|粉丝分享|淘宝|https://m.tb.cn/h.jpIue3Nj7j98Jf5|images/ep112/a.webp|9.2|
+
+数据线|小上数码官方旗舰店|3C数码|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=qOgLqZc1uw|images/ep112/b.webp|12.8|
+
+数据线|风越数码批发|3C数码|粉丝分享|淘宝|https://m.tb.cn/h.jpIAqkjNlBobmTj|images/ep112/c.webp|9.3|
+
+干果|老实人干果店|休闲零食|UP推荐|淘宝|https://m.tb.cn/h.jpsd3QEFgUXeQJ3||9.7-97|
+
+豆油皮|菜园小记|烹饪食材|UP推荐|拼多多|https://m.tb.cn/h.jJxsuNweqp9TiPy|images/ep112/d.webp|16.8|
+
+白瓷|慢作生活馆|厨房用具|UP推荐|拼多多|https://m.tb.cn/h.jqe8bnheYCGxJ3p||6.6-1099|
+
+除湿机|欧井|家居日用|粉丝反馈|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=t3iU00k6ty|images/ep75/c.webp||第十六、七十五期提及；产品升级
 
 
 

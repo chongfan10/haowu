@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const globalStats = {
         categories: new Set(),
         platforms: {},
-        // 🌟 核心修复：完全对齐键名为 'UP主推荐' 和 '粉丝分享/反馈'
+        // 保持键名一致：'UP主推荐' 和 '粉丝分享/反馈'
         recs: { 'UP主推荐': 0, '粉丝分享/反馈': 0 }
     };
 
@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ep.items.forEach(item => {
             if (item.category) globalStats.categories.add(item.category);
             
-            // 🌟 核心修复：只要包含这些关键字，就归入对应统计
             const recStr = (item.rec || '').toLowerCase();
             if (recStr.includes('up') || recStr.includes('主推荐')) {
                 globalStats.recs['UP主推荐']++;
@@ -105,7 +104,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderRecStats() {
         let html = '';
-        // 🌟 核心修复：渲染时读取对齐后的键名
         if (globalStats.recs['UP主推荐'] > 0) html += `<div class="rec-badge">UP主推荐 <b>${globalStats.recs['UP主推荐']}</b></div>`;
         if (globalStats.recs['粉丝分享/反馈'] > 0) html += `<div class="rec-badge">粉丝分享/反馈 <b>${globalStats.recs['粉丝分享/反馈']}</b></div>`;
         recStats.innerHTML = html;
@@ -235,9 +233,10 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
+        // 🌟 核心修改：这里的链接已改为 1787334500
         if (currentEpisode === 'all' || searchKeyword !== '') {
             if (currentMainTab === 'main' || searchKeyword !== '') {
-                videoLinkArea.innerHTML = `视频传送门：B站博主 <a href="https://space.bilibili.com/14127001" target="_blank">${window.icons.bili} 逛拼多多的品检员</a> 《好物整理合集》`;
+                videoLinkArea.innerHTML = `视频传送门：B站博主 <a href="https://space.bilibili.com/1787334500" target="_blank">${window.icons.bili} 逛拼多多的品检员</a> 《好物整理合集》`;
             } else {
                 videoLinkArea.innerHTML = `推荐列表：<span style="font-weight:bold; color:var(--accent-color);">特别补充</span> （UP主单独列出）`;
             }

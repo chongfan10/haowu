@@ -26,7 +26,7 @@ window.specialData = `
 
 瓜子(无味)|不加 香精和甜味剂up微信：hizida|https://www.bilibili.com/video/BV1zK5u6cEu1/|
 
-
+艾草|5年的最好，7年开始下降  粉丝产的|https://www.bilibili.com/video/BV1ppKP6vEvh/|https://m.tb.cn/h.jLxVsyBx3hs6LuT
 
 
 `;
