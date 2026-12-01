@@ -1248,7 +1248,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 便秘|香丹清|个人护理|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Tk3mvx3Gf2||49.9-308|先买小包装体验一下效果
 
-小音箱(笔记本适配;价格适中)|漫步者|3C数码|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=QOmwtU3vfT|117|images/ep82/b.webp|
+小音箱(笔记本适配;价格适中)|漫步者|3C数码|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=QOmwtU3vfT|images/ep82/b.webp|117|
 
 第八十三期|https://www.bilibili.com/video/BV1pEXkBRERW/
 
