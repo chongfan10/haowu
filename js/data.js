@@ -5,7 +5,7 @@
 // ==========================================
 window.goodsData = `
 第一期|https://www.bilibili.com/video/BV1vSpLzyEYd/
-女士卫生巾|七度空间、苏菲、ABC|家居日用|up推荐|||images/ep1/weishengjin.webp||推荐花王
+女士卫生巾|七度空间、苏菲、ABC|家居日用|up推荐|||||推荐花王
 
 抽纸、卫生纸|维达、心相印、清风、洁柔|家居日用|up推荐|||||
 

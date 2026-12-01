@@ -108,18 +108,31 @@ window.hasComment = (c) => {
     return s !== '' && s !== '暂无评论' && s !== '无';
 };
 
-/* 图位说明：无图 ≠ 一种情况。分「未收录 / 未指定单品」，失效由 onImgError 现场判定 */
+/* 
+ * 图位说明：电脑端保持原有区分，手机端统一为「未指定单品」。
+ */
 window.mediaNote = (item) => {
     const url = (item.url || '').trim();
     const price = window.parsePrice(item.price);
-    const brand = (item.brand || '').trim();
-    const named = brand !== '' && brand !== '暂无描述';
-    const sub = named ? 'UP 只给到品牌方向' : 'UP 只给到品类方向';
+    const isMobile = window.innerWidth <= 640;
 
-    if (url && price.isNa) return { tone: 'vague', cap: '未指定具体单品', sub, short: '未指定单品' };
-    if (url) return { tone: 'miss', cap: '商品图未收录', sub: '有链接，可进店核对', short: '图未收录' };
-    if (!price.isNa) return { tone: 'miss', cap: '商品图未收录', sub: '未附购买链接', short: '图未收录' };
-    return { tone: 'vague', cap: '未指定具体单品', sub, short: '未指定单品' };
+    if (isMobile) {
+        // 手机端逻辑：有链接带上“有链接”提示
+        if (url) {
+            return { tone: 'vague', cap: '未指定具体单品', sub: '', short: '未指定单品(有链接)' };
+        }
+        return { tone: 'vague', cap: '未指定具体单品', sub: '', short: '未指定单品' };
+    } else {
+        // 电脑端逻辑：保持原本的“商品图未收录”和“未指定单品”区分
+        const brand = (item.brand || '').trim();
+        const named = brand !== '' && brand !== '暂无描述';
+        const sub = named ? 'UP 只给到品牌方向' : 'UP 只给到品类方向';
+
+        if (url && price.isNa) return { tone: 'vague', cap: '未指定具体单品', sub, short: '未指定单品' };
+        if (url) return { tone: 'miss', cap: '商品图未收录', sub: '有链接，可进店核对', short: '图未收录' };
+        if (!price.isNa) return { tone: 'miss', cap: '商品图未收录', sub: '未附购买链接', short: '图未收录' };
+        return { tone: 'vague', cap: '未指定具体单品', sub, short: '未指定单品' };
+    }
 };
 
 /* 图片 404：不是"没收录"，是"收录的图挂了"，说法分开 */
