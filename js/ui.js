@@ -8,6 +8,7 @@ window.UI = (function () {
     const paginationContainer = $('pagination'), platformStats = $('platformStats'), recStats = $('recStats');
     const resultMeta = $('resultMeta');
     const modal = $('disclaimerModal'), imgPreviewModal = $('imagePreviewModal'), previewImg = $('previewImg');
+    const navWrapper = document.querySelector('.nav-wrapper');
 
     const PAGE_SIZE = 24;
 
@@ -35,9 +36,17 @@ window.UI = (function () {
     }
 
     function renderTopTabs() {
-        mainTabs.innerHTML = `
-            <button class="${window.App.state.tab === 'main' ? 'active' : ''}" data-tab="main">正片期数</button>
-            <button class="${window.App.state.tab === 'special' ? 'active' : ''}" data-tab="special">特别补充</button>`;
+        const btns = mainTabs.querySelectorAll('button');
+        if (btns.length === 2) {
+            btns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === window.App.state.tab);
+            });
+        } else {
+            mainTabs.innerHTML = `
+                <button data-tab="main">线上分享</button>
+                <button data-tab="special">特别补充</button>`;
+            renderTopTabs();
+        }
     }
 
     function renderGroupNav() {
@@ -61,6 +70,10 @@ window.UI = (function () {
     }
 
     function renderFixedBtn() {
+        if (window.App.state.tab !== 'main') {
+            fixedNavArea.innerHTML = '';
+            return;
+        }
         const label = window.App.state.mode === 'episode' ? '按期数' : '按分类';
         const next = window.App.state.mode === 'episode' ? '按分类' : '按期数';
         fixedNavArea.innerHTML =
@@ -69,6 +82,14 @@ window.UI = (function () {
 
     function renderNav() {
         const state = window.App.state;
+        
+        if (state.tab !== 'main') {
+            if (navWrapper) navWrapper.style.display = 'none';
+            mainNav.innerHTML = '';
+            return;
+        }
+        if (navWrapper) navWrapper.style.display = 'flex';
+
         const tabEpisodes = window.App.getTabEpisodes();
         const tabItems = tabEpisodes.flatMap(ep => ep.items);
         const chip = (val, label, count, active, title) =>
@@ -76,20 +97,12 @@ window.UI = (function () {
 
         let html = '';
         if (state.mode === 'episode') {
-            if (state.tab === 'main') {
-                const eps = [...window.App.getGroupEpisodes()].reverse();
-                const total = eps.reduce((s, e) => s + e.items.length, 0);
-                html += chip('all', state.group === 'all' ? '全部期数' : '本组全部', total, state.episode === 'all');
-                eps.forEach(ep => {
-                    html += chip(ep.episode, window.shortEpisode(ep.episode), ep.items.length, state.episode === ep.episode, ep.episode);
-                });
-            } else {
-                const total = tabEpisodes.reduce((s, e) => s + e.items.length, 0);
-                html += chip('all', '全部', total, state.episode === 'all');
-                if (tabEpisodes.length > 1) tabEpisodes.forEach(ep => {
-                    html += chip(ep.episode, window.shortEpisode(ep.episode), ep.items.length, state.episode === ep.episode, ep.episode);
-                });
-            }
+            const eps = [...window.App.getGroupEpisodes()].reverse(); // 新的在前
+            const total = eps.reduce((s, e) => s + e.items.length, 0);
+            html += chip('all', state.group === 'all' ? '全部期数' : '本组全部', total, state.episode === 'all');
+            eps.forEach(ep => {
+                html += chip(ep.episode, window.shortEpisode(ep.episode), ep.items.length, state.episode === ep.episode, ep.episode);
+            });
         } else {
             const items = state.episode === 'all' ? tabItems : (tabEpisodes.find(e => e.episode === state.episode)?.items || []);
             html += chip('all', '全部分类', items.length, state.category === 'all');
@@ -103,15 +116,17 @@ window.UI = (function () {
 
     function renderCards() {
         const state = window.App.state;
-        const matched = [];
-        const source = (state.tab === 'special' && !state.keyword) ? window.App.database : window.App.reversedDb;
+        let matched = [];
+        
+        // 线上分享始终用倒序列表（最新的期数在前）
+        const source = (state.tab !== 'main' && !state.keyword) ? window.App.database : window.App.reversedDb;
         const groupSet = (state.tab === 'main' && state.episode === 'all' && state.group !== 'all')
             ? new Set(window.App.getGroupEpisodes().map(e => e.episode)) : null;
 
         source.forEach(ep => {
             if (!state.keyword) {
-                if (state.tab === 'main' && !window.App.isMainEpisode(ep.episode)) return;
-                if (state.tab === 'special' && window.App.isMainEpisode(ep.episode)) return;
+                if (state.tab === 'main' && ep.type !== 'main') return;
+                if (state.tab === 'special' && ep.type !== 'special') return;
                 if (state.episode !== 'all' && ep.episode !== state.episode) return;
                 if (groupSet && !groupSet.has(ep.episode)) return;
             }
@@ -173,13 +188,16 @@ window.UI = (function () {
         items.forEach((item, idx) => {
             const serial = String(startIndex + idx + 1).padStart(2, '0');
             const desc = item.brand ? `<div class="special-desc">${window.highlightText(item.brand, window.App.state.keyword)}</div>` : '';
+            
             const hasVideo = item.videoUrl && window.isSafeUrl(item.videoUrl);
             const hasUrl = item.url && window.isSafeUrl(item.url);
+            
             let btns = '<div class="special-btn-group">';
             if (hasVideo) btns += `<a href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="special-link-btn video-btn">${window.icons.bili} 看视频</a>`;
             if (hasUrl) btns += `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="special-link-btn">${window.icons.link} 前往购买</a>`;
             if (!hasVideo && !hasUrl) btns += '<span class="special-no-link">暂无相关链接</span>';
             btns += '</div>';
+            
             html += `<div class="special-item">
                 <span class="special-idx" aria-hidden="true">${serial}</span>
                 <div class="special-item-info">
@@ -199,16 +217,21 @@ window.UI = (function () {
         const rec = window.normalizeRec(item.rec);
         const hasImg = item.image && window.isSafeUrl(item.image);
         const title = window.splitTitle(item.name);
-        const safeUrl = window.isSafeUrl(item.url) ? item.url : '';
+        
+        const safeUrl = window.isSafeUrl(item.url) ? item.url : (window.isSafeUrl(item.videoUrl) ? item.videoUrl : '');
+        const linkLabel = item.url ? '去看看' : (item.videoUrl ? '看视频' : '暂无链接');
+        const linkIcon = item.url ? window.icons.link : (item.videoUrl ? window.icons.bili : window.icons.link);
+        const linkHTML = safeUrl 
+            ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="card-link">${linkIcon}${linkLabel}</a>` 
+            : `<span class="card-link disabled">暂无链接</span>`;
 
-        const media = isSpecial ? { tone: 'vague', cap: 'UP主特别补充', sub: '见视频或购买链接', short: '特别补充' } : window.mediaNote(item);
-        const linkHTML = safeUrl ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="card-link">${window.icons.link}去看看</a>` : `<span class="card-link disabled">暂无链接</span>`;
+        const media = isSpecial ? { tone: 'vague', cap: item.category, sub: '见视频', short: item.category } : window.mediaNote(item);
         const episodeTag = (state.episode === 'all' || state.keyword) ? `<button class="tag episode btn-episode" data-episode="${item.episodeTag}" title="切换到 ${item.episodeTag}">${window.shortEpisode(item.episodeTag)}</button>` : '';
         const priceHTML = isSpecial ? `<div class="card-price is-na">见链接</div>` : price.isNa ? `<div class="card-price is-na">${price.text}</div>` : `<div class="card-price"><span class="cur">${price.cur}</span>${price.num}${price.suffix ? `<span class="from">${price.suffix}</span>` : ''}</div>`;
         const priceNote = !isSpecial && price.note && price.note !== '无指定产品' ? price.note : '';
         const hasBrand = item.brand && item.brand !== '暂无描述';
         const brandCopy = window.escapeHTML(item.brand || '');
-        const platformHTML = isSpecial ? `<span class="card-platform">UP主特别补充</span>` : (window.getPlatformText(item.platform) ? `<span class="card-platform">${window.getPlatformText(item.platform)}</span>` : `<span class="card-platform">平台未标注</span>`);
+        const platformHTML = isSpecial ? `<span class="card-platform">${item.category}</span>` : (window.getPlatformText(item.platform) ? `<span class="card-platform">${window.getPlatformText(item.platform)}</span>` : `<span class="card-platform">平台未标注</span>`);
 
         return `
             <article class="card${hasImg ? '' : ' no-media'}">
@@ -246,8 +269,16 @@ window.UI = (function () {
 
     function renderResultMeta(total, totalPages) {
         const state = window.App.state;
-        const scope = state.keyword ? '全站' : state.episode !== 'all' ? window.shortEpisode(state.episode) : state.category !== 'all' ? state.category : state.tab === 'main' ? (state.group !== 'all' ? '本组' : '全部期数') : '特别补充';
-        const modeLabel = state.keyword ? `搜索「${state.keyword}」` : state.tab === 'special' ? '补充清单' : state.mode === 'episode' ? '按期数' : '按分类';
+        const scope = state.keyword ? '全站' 
+            : state.episode !== 'all' ? window.shortEpisode(state.episode) 
+            : state.category !== 'all' ? state.category 
+            : state.tab === 'main' ? (state.group !== 'all' ? '本组' : '全部期数') 
+            : '特别补充';
+
+        const modeLabel = state.keyword ? `搜索「${state.keyword}」` 
+            : state.tab === 'special' ? '补充清单' 
+            : state.mode === 'episode' ? '按期数' : '按分类';
+
         resultMeta.innerHTML = `
             <div class="rm-count">共 <b>${total}</b> 件 <span class="rm-sep">·</span> <span class="rm-mode">${modeLabel} / ${scope}</span></div>
             <div class="rm-page">${totalPages > 1 ? `第 <b>${state.page}</b> / ${totalPages} 页` : ''}</div>`;
@@ -282,9 +313,6 @@ window.UI = (function () {
         renderCards();
     }
 
-    // ==========================================
-    // 弹窗与 Toast
-    // ==========================================
     let lastFocused = null;
     function focusables(root) {
         return [...root.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]

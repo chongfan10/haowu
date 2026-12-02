@@ -10,7 +10,6 @@ window.icons = {
     check: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>`
 };
 
-/* 按行 + 竖线把原始数据切成"章节 + 条目"，两种数据源共用同一套切法 */
 function parseLines(rawText, isEpisodeRow, toEpisode, toItem) {
     if (!rawText) return [];
     const db = [];
@@ -20,10 +19,17 @@ function parseLines(rawText, isEpisodeRow, toEpisode, toItem) {
         if (!s) return;
         const parts = s.split('|').map(x => x.trim());
         if (isEpisodeRow(parts)) {
-            cur = toEpisode(parts);
-            db.push(cur);
+            const epName = parts[0];
+            // 检查是否已存在同名期数，若存在则合并，防止数据重复导致错乱
+            let existing = db.find(e => e.episode === epName);
+            if (existing) {
+                cur = existing;
+            } else {
+                cur = toEpisode(parts);
+                db.push(cur);
+            }
         } else if (cur) {
-            cur.items.push(toItem(parts));
+            cur.items.push(toItem(parts, cur));
         }
     });
     return db;
@@ -31,8 +37,8 @@ function parseLines(rawText, isEpisodeRow, toEpisode, toItem) {
 
 window.parseGoodsData = (raw) => parseLines(
     raw,
-    // 期数行：第一列以「第…期」开头，且整行最多两列。商品行 9 列，名字里含「期」也不会误判
-    (p) => p.length <= 2 && /^第.*期/.test(p[0]),
+    // 【修复】支持「第一百二十二」或「第一百二十二期」两种写法
+    (p) => p.length <= 2 && /^第[一二三四五六七八九十百零\d]+(期)?/.test(p[0]),
     (p) => ({ episode: p[0], videoLink: p[1] && p[1].includes('http') ? p[1] : '', items: [] }),
     ([name, brand, category, rec, platform, url, image, price, comment]) => ({
         name: name || '未命名好物', brand: brand || '暂无描述', category: category || '未分类',
@@ -41,46 +47,37 @@ window.parseGoodsData = (raw) => parseLines(
     })
 );
 
-window.parseSpecialData = (raw) => parseLines(
+window.parseSpecialData = (raw, defaultCategory = '特别推荐') => parseLines(
     raw,
-    // 特别补充章节行只有一列；商品行固定四列。不再用「含特别/补充」判断，避免商品名误判
-    (p) => p.length === 1,
-    (p) => ({ episode: p[0], videoLink: '', items: [] }),
-    ([name, brand, videoUrl, url]) => ({
-        name: name || '未命名好物', brand: brand || '', videoUrl: videoUrl || '', url: url || '',
-        category: '特别推荐', rec: 'UP主推荐', platform: '', image: '', price: '待定', comment: ''
+    (p) => p.length <= 2 && /补充|特别|分享/.test(p[0]),
+    (p) => ({ episode: p[0], videoLink: p[1] && p[1].includes('http') ? p[1] : '', items: [] }),
+    ([name, brand, videoUrl, url], ep) => ({
+        name: name || '未命名好物', brand: brand || '', 
+        videoUrl: videoUrl || (ep && ep.videoLink) || '', 
+        url: url || '', category: defaultCategory, rec: 'UP主推荐', platform: '', image: '', price: '待定', comment: ''
     })
 );
 
 window.getPlatformText = (p) => ['未提及', '未提及平台', '无', ''].includes(p) ? '' : p;
-
 window.formatPrice = (p) => p !== '价格待定' ? `¥ ${p}` : p;
-
-/* href / src 只放行 http(s)、协议相对地址和站内相对路径，防止 javascript: 被执行 */
 window.isSafeUrl = (url) => {
     const u = (url || '').trim();
     if (!u) return false;
     if (/^(https?:)?\/\//i.test(u)) return true;
-    return !/^[a-z][\w+.-]*:/i.test(u); // 无协议前缀的相对路径
+    return !/^[a-z][\w+.-]*:/i.test(u);
 };
 
-/* 价格拆解：纯数字 / 区间 / 多规格长文本，统一成 { num, cur, suffix, note, isNa } */
 window.parsePrice = (price) => {
     const raw = (price || '').trim();
     const na = (note) => ({ num: '', cur: '', suffix: '', note: note || '', isNa: true, text: '—' });
-
     if (!raw || raw === '价格待定' || raw === '待定') return na();
     if (/^\d+(\.\d+)?$/.test(raw)) return { num: raw, cur: '¥', suffix: '', note: '', isNa: false, text: raw };
-
     const approx = raw.match(/^(\d+(?:\.\d+)?)\s*(左右|上下|以内|内|起|以上|多)$/);
     if (approx) return { num: approx[1], cur: '¥', suffix: approx[2], note: '', isNa: false, text: raw };
-
     const range = raw.match(/^(\d+(?:\.\d+)?)\s*[-~～至到]\s*(\d+(?:\.\d+)?)$/);
     if (range) return { num: `${range[1]}–${range[2]}`, cur: '¥', suffix: '', note: '', isNa: false, text: raw };
-
     const nums = raw.match(/\d+(?:\.\d+)?/g);
     if (!nums) return na(raw);
-
     if (nums.length === 1) {
         const note = raw.replace(/[\d.]+\s*(元|块|rmb|RMB)?/, '').replace(/^[、,，\s]+/, '').trim();
         return { num: nums[0], cur: '¥', suffix: '', isNa: false, note, text: raw };
@@ -89,7 +86,6 @@ window.parsePrice = (price) => {
     return { num: String(min), cur: '¥', suffix: '起', isNa: false, note: raw, text: raw };
 };
 
-/* 推荐人归一：19 种写法 → 4 个状态，原文放 title 备查 */
 const REC_RULES = [
     { test: /避雷|劝退|不推荐/, label: '避雷', tone: 'warn' },
     { test: /下架|缺货|无货/, label: '已下架', tone: 'gone' },
@@ -108,26 +104,17 @@ window.hasComment = (c) => {
     return s !== '' && s !== '暂无评论' && s !== '无';
 };
 
-/* 
- * 图位说明：电脑端保持原有区分，手机端统一为「未指定单品」。
- */
 window.mediaNote = (item) => {
     const url = (item.url || '').trim();
     const price = window.parsePrice(item.price);
     const isMobile = window.innerWidth <= 640;
-
     if (isMobile) {
-        // 手机端逻辑：有链接带上“有链接”提示
-        if (url) {
-            return { tone: 'vague', cap: '未指定具体单品', sub: '', short: '未指定单品(有链接)' };
-        }
+        if (url) return { tone: 'vague', cap: '未指定具体单品', sub: '', short: '未指定单品(有链接)' };
         return { tone: 'vague', cap: '未指定具体单品', sub: '', short: '未指定单品' };
     } else {
-        // 电脑端逻辑：保持原本的“商品图未收录”和“未指定单品”区分
         const brand = (item.brand || '').trim();
         const named = brand !== '' && brand !== '暂无描述';
         const sub = named ? 'UP 只给到品牌方向' : 'UP 只给到品类方向';
-
         if (url && price.isNa) return { tone: 'vague', cap: '未指定具体单品', sub, short: '未指定单品' };
         if (url) return { tone: 'miss', cap: '商品图未收录', sub: '有链接，可进店核对', short: '图未收录' };
         if (!price.isNa) return { tone: 'miss', cap: '商品图未收录', sub: '未附购买链接', short: '图未收录' };
@@ -135,7 +122,6 @@ window.mediaNote = (item) => {
     }
 };
 
-/* 图片 404：不是"没收录"，是"收录的图挂了"，说法分开 */
 window.onImgError = (img) => {
     const card = img.closest('.card');
     if (card) {
@@ -150,7 +136,6 @@ window.onImgError = (img) => {
     img.remove();
 };
 
-/* 名字尾部括注：抽「主名 + 尾注 + 性价比信号」，不让长括注撑破标题 */
 const VALUE_RULES = [
     { re: /价格偏高|价格偏贵|偏贵/, label: '偏贵', tone: 'high' },
     { re: /价格适中|价格适当|适中/, label: '适中', tone: 'mid' },
@@ -174,7 +159,6 @@ window.splitTitle = (name) => {
     return { title, note: inner, value };
 };
 
-/* 期数简写：第一百一十二期 → 112期，完整写法留在 title 里 */
 const CN_DIGIT = { '零': 0, '〇': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
 function cnToNumber(text) {
     let section = 0, num = 0, seen = false;
@@ -186,19 +170,20 @@ function cnToNumber(text) {
     }
     return seen ? section + num : null;
 }
+
 window.shortEpisode = (name) => {
     const s = (name || '').trim();
-    const m = s.match(/^第(.+?)期(.*)$/);
+    // 【修复】兼容没有“期”字的写法
+    const m = s.match(/^第([一二三四五六七八九十百零\d]+)(期)?(.*)$/);
     if (!m) return s;
     const n = cnToNumber(m[1]);
-    return n === null || Number.isNaN(n) ? s : `${n}期${m[2]}`;
+    return n === null || Number.isNaN(n) ? s : `${n}期${m[3]}`;
 };
 
 window.escapeHTML = (str) => String(str == null ? '' : str)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-/* 复制：iOS 先走 Clipboard API，其它平台先走 execCommand；两套都失败才算失败 */
 window.copyText = (text) => {
     const legacy = () => {
         try {
@@ -228,7 +213,6 @@ window.copyText = (text) => {
     return modern();
 };
 
-/* 高亮：先转义原文与关键词再构造正则，防止数据里的 HTML 被当成标签 */
 window.highlightText = (text, keyword) => {
     const safe = window.escapeHTML(text);
     if (!keyword) return safe;
@@ -237,7 +221,6 @@ window.highlightText = (text, keyword) => {
     return safe.replace(new RegExp(`(${kw})`, 'gi'), '<span class="highlight">$1</span>');
 };
 
-// 智能中文模糊搜索
 window.fuzzyMatch = (text, keyword) => {
     if (!keyword) return true;
     if (!text) return false;

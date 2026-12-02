@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const backToTopBtn = $('backToTop');
     const modal = UI.modal, imgPreviewModal = UI.imgPreviewModal;
 
-    // 存储兜底
     const storage = {
         get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
         set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } }
@@ -26,21 +25,19 @@ document.addEventListener('DOMContentLoaded', () => {
         clearSearchBtn.classList.remove('show');
     }
 
-    // ==========================================
-    // 事件监听
-    // ==========================================
-    
-    // 顶部 Tab 切换
     mainTabs.addEventListener('click', (e) => {
         const btn = e.target.closest('button');
         if (!btn || btn.classList.contains('active')) return;
         state.tab = btn.dataset.tab;
         resetFilters({ keepTab: true });
         UI.refreshAll();
-        mainNav.scrollTo({ left: 0, behavior: 'smooth' });
+        
+        // 只有主 Tab 才有横向导航，避免报错或无效滑动
+        if (state.tab === 'main') {
+            mainNav.scrollTo({ left: 0, behavior: 'smooth' });
+        }
     });
 
-    // 切换 按期数 / 按分类
     fixedNavArea.addEventListener('click', (e) => {
         if (e.target.closest('#toggleModeBtn')) {
             state.mode = state.mode === 'episode' ? 'category' : 'episode';
@@ -50,7 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 分组下拉选择
     groupNavArea.addEventListener('change', (e) => {
         if (e.target.id === 'groupSelect') {
             Object.assign(state, { group: e.target.value, episode: 'all', category: 'all', page: 1 });
@@ -59,7 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 导航条拖动与点击
     let isDown = false, startX = 0, scrollLeft = 0, dragMoved = false, suppressClick = false;
     mainNav.addEventListener('mousedown', (e) => {
         isDown = true; dragMoved = false; suppressClick = false;
@@ -90,7 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
         UI.renderCards();
     });
 
-    // 卡片区点击（重置、跳期、看图、复制）
     cardGrid.addEventListener('click', (e) => {
         if (e.target.closest('.es-reset')) {
             resetFilters();
@@ -100,12 +94,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const epBtn = e.target.closest('.btn-episode');
         if (epBtn) {
             const targetEp = epBtn.dataset.episode;
-            const isMain = window.App.isMainEpisode(targetEp);
-            state.tab = isMain ? 'main' : 'special';
+            const targetData = window.App.database.find(e => e.episode === targetEp);
+            const tabType = targetData ? targetData.type : 'main';
+            state.tab = tabType;
             Object.assign(state, { mode: 'episode', episode: targetEp, category: 'all', keyword: '', page: 1, group: 'all' });
             searchInput.value = '';
             clearSearchBtn.classList.remove('show');
-            if (isMain) {
+            if (tabType === 'main') {
                 for (let i = 0; i < window.App.episodeGroups.length; i++) {
                     const g = window.App.episodeGroups[i];
                     if (window.App.allMainEpisodes.slice(g.startIndex, g.endIndex + 1).some(ep => ep.episode === targetEp)) {
@@ -139,7 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 图片预览的键盘入口
     cardGrid.addEventListener('keydown', (e) => {
         if (e.key !== 'Enter' && e.key !== ' ') return;
         const img = e.target.closest('img.preview-trigger');
@@ -148,7 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
         UI.openPreview(img.src);
     });
 
-    // 分页
     paginationContainer.addEventListener('click', (e) => {
         const btn = e.target.closest('.page-btn');
         if (!btn || btn.disabled || btn.classList.contains('active')) return;
@@ -159,7 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // 搜索
     let searchTimer;
     searchInput.addEventListener('input', (e) => {
         const val = e.target.value.trim();
@@ -184,7 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
         searchInput.focus();
     });
 
-    // 回到顶部
     window.addEventListener('scroll', () => backToTopBtn.classList.toggle('show', window.scrollY > 300));
     const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
     backToTopBtn.addEventListener('click', toTop);
@@ -192,7 +183,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toTop(); }
     });
 
-    // 弹窗控制
     $('closePreviewBtn').addEventListener('click', UI.closePreview);
     imgPreviewModal.addEventListener('click', (e) => { if (e.target === imgPreviewModal) UI.closePreview(); });
     
@@ -207,7 +197,6 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     $('footDisclaimerBtn')?.addEventListener('click', () => UI.showModal(modal));
 
-    // 键盘 Esc / Tab 焦点陷阱
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             if (imgPreviewModal.classList.contains('show')) UI.closePreview();
@@ -226,22 +215,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 弹窗背景滚动锁定
     const syncLock = () => document.body.classList.toggle('modal-open',
         modal.classList.contains('show') || imgPreviewModal.classList.contains('show'));
     [modal, imgPreviewModal].forEach(el =>
         new MutationObserver(syncLock).observe(el, { attributes: true, attributeFilter: ['class'] }));
 
-    // 页脚数据
     const footCount = $('footCount');
     if (footCount) {
         const items = window.App.allMainEpisodes.reduce((s, ep) => s + ep.items.length, 0);
         footCount.textContent = `共 ${items} 件 · ${window.App.allMainEpisodes.length} 期`;
     }
 
-    // ==========================================
-    // 启动
-    // ==========================================
     readUrlState(searchInput, clearSearchBtn);
     UI.renderPlatformStats();
     UI.renderRecStats();

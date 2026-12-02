@@ -4,10 +4,11 @@
 window.App = window.App || {};
 
 (function () {
-    const database = [
-        ...window.parseGoodsData(window.goodsData || ''),
-        ...window.parseSpecialData(window.specialData || '')
-    ];
+    // 只加载正片和特别补充
+    const mainData = window.parseGoodsData(window.goodsData || '').map(e => ({ ...e, type: 'main' }));
+    const specialData = window.parseSpecialData(window.specialData || '', '特别推荐').map(e => ({ ...e, type: 'special' }));
+    
+    const database = [...mainData, ...specialData];
     const reversedDb = [...database].reverse();
 
     const globalStats = { categories: new Set(), platforms: {}, recs: { 'UP主推荐': 0, '粉丝分享/反馈': 0 } };
@@ -33,7 +34,7 @@ window.App = window.App || {};
     }));
 
     const allCategories = [...globalStats.categories].sort((a, b) => a.localeCompare(b, 'zh-CN'));
-    const allMainEpisodes = database.filter(ep => ep.episode.includes('期'));
+    const allMainEpisodes = mainData;
 
     const episodeGroups = [];
     for (let i = 0; i < allMainEpisodes.length; i += 10) {
@@ -48,7 +49,7 @@ window.App = window.App || {};
         category: 'all', group: 'all', keyword: '', page: 1
     };
 
-    const isMainEpisode = (name) => name.includes('期');
+    const isMainEpisode = (ep) => ep.type === 'main';
 
     function getGroupEpisodes() {
         if (state.group === 'all') return allMainEpisodes;
@@ -56,11 +57,11 @@ window.App = window.App || {};
         return g ? allMainEpisodes.slice(g.startIndex, g.endIndex + 1) : allMainEpisodes;
     }
 
-    const getTabEpisodes = () => database.filter(ep =>
-        state.tab === 'main' ? isMainEpisode(ep.episode) : !isMainEpisode(ep.episode)
-    );
+    const getTabEpisodes = () => database.filter(ep => {
+        if (state.tab === 'main') return ep.type === 'main';
+        return ep.type === 'special';
+    });
 
-    // URL 同步逻辑
     let urlTimer;
     function syncUrl() {
         clearTimeout(urlTimer);
@@ -84,7 +85,11 @@ window.App = window.App || {};
         let params;
         try { params = new URLSearchParams(location.search); } catch (e) { return; }
 
-        if (params.has('tab')) state.tab = params.get('tab') === 'special' ? 'special' : 'main';
+        if (params.has('tab')) {
+            const val = params.get('tab');
+            // 只允许 main 和 special
+            state.tab = ['main', 'special'].includes(val) ? val : 'main';
+        }
         if (params.has('mode')) state.mode = params.get('mode') === 'category' ? 'category' : 'episode';
         if (params.has('ep')) state.episode = params.get('ep') || 'all';
         if (params.has('cat')) state.category = params.get('cat') || 'all';

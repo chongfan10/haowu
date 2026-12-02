@@ -99,7 +99,7 @@ window.goodsData = `
 
 第六期|https://www.bilibili.com/video/BV19mpiziERM/
 
-美妆刷|尚洋|美妆工具|up推荐|淘宝|https://m.tb.cn/h.jhtBAXVaj9Yb2hr|||源头厂家
+美妆刷|尚洋|美妆工具|up推荐|淘宝|https://m.tb.cn/h.jhtBAXVaj9Yb2hr|||
 
 头部按摩器||个人护理|up推荐|淘宝||images/ep6/toubuanmoqi.webp|200左右|总共有20根
 
@@ -167,17 +167,17 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 菜板|原森太|厨房用具|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=6LOWZtxPSJ||30-200|
 
-泡脚桶|港德|家居日用|up推荐|天猫|https://m.tb.cn/h.j7QeKcJzs2HELUD|images/ep9/paojiaotong.webp|135|
+泡脚桶|港德|家居日用|up推荐|淘宝|https://m.tb.cn/h.j7QeKcJzs2HELUD|images/ep9/paojiaotong.webp|135|
 
 家用摄像头|小豚当家|3C数码|up推荐|淘宝|https://m.tb.cn/h.jiEFAhhruMqXDwV|images/ep9/shexiangtou.webp|296|单摄
 
 家用摄像头|小豚当家|3C数码|up推荐|淘宝|https://m.tb.cn/h.jiEFAhhruMqXDwV|images/ep9/shexiangtou1.webp|369|双摄
 
-电瓶车挡风被|浪漫美西|家居日用|up推荐|抖音||images/ep9/dangfengbei.webp|50-60|
+挡风被(南方)|浪漫美西|家居日用|up推荐|抖音||images/ep9/dangfengbei.webp|50-60|
 
-双面丝瓜络|广西桂美|厨房用具|up推荐|1688|https://qr.1688.com/s/SiIAHEHX|images/ep9/sigualuo.webp|7.60|源头厂家，双面13*8cm 2片起批
+双面丝瓜络|广西桂美|厨房用具|up推荐|1688|https://qr.1688.com/s/SiIAHEHX|images/ep9/sigualuo.webp|7.60|双面13*8cm 2片起批
 
-兰花布颈椎贴|苗泰健康|个人护理|up推荐|1688|https://qr.1688.com/s/7qhDvucx|images/ep9/jingzhuitie.webp|30|源头厂家，10片起批
+兰花布颈椎贴|苗泰健康|个人护理|up推荐|1688|https://qr.1688.com/s/7qhDvucx|images/ep9/jingzhuitie.webp|30|10片起批
 
 第十期|https://www.bilibili.com/video/BV18Pn7zKEHa/
 
@@ -235,9 +235,9 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 四件套|华纺|家居日用|up推荐|拼多多||||店铺注销
 
-四件套|愉悦之家|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=WahCiamjgP||49-669|源头厂家
+四件套|愉悦之家|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=WahCiamjgP||49-669|
 
-四件套|嘉嘉家纺|家居日用|up推荐|淘宝|https://m.tb.cn/h.j70o2lBY7KtcvLT||50-800|源头厂家
+四件套|嘉嘉家纺|家居日用|up推荐|淘宝|https://m.tb.cn/h.j70o2lBY7KtcvLT||50-800|
 
 雨衣|正雨雨衣|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=OZr5YPa4wC|images/ep12/a.webp|54.9|
 
@@ -271,7 +271,7 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 毛巾、浴巾|金号|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=nIKhFFyLSZ||8.36-168|
 
-毛巾、浴巾、浴袍|梦妃丝|家居日用|up推荐|1688|https://qr.1688.com/s/1QmXrAlQ ||9.85-68|源头厂家，酒店批发
+毛巾、浴巾、浴袍|梦妃丝|家居日用|up推荐|1688|https://qr.1688.com/s/1QmXrAlQ ||9.85-68|酒店批发
 
 防滑拖鞋||家居日用|up推荐|||||鞋底买整片橡胶底,或者全是橡胶材质，PVC、TPE鞋底最不防滑
 
@@ -283,7 +283,7 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 真丝枕巾|太湖雪|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=W9HjxUO9kp||78-2289|
 
-化妆品收纳盒|慕诚塑业有限公司|美妆工具|up推荐|1688|https://qr.1688.com/s/vgmdgOIf ||4-341|源头厂家
+化妆品收纳盒|慕诚塑业有限公司|美妆工具|up推荐|1688|https://qr.1688.com/s/vgmdgOIf ||4-341|
 
 学生宿舍床垫|多喜爱|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=WNnH6QJPKr||100内|
 
@@ -308,7 +308,7 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 真丝睡衣|金三塔|服饰内衣|up推荐|淘宝|https://m.tb.cn/h.jQcW6IreEMqsJuZ||154.9-1292|
 
-简易鞋柜|浙江玥然|办公家具|up推荐|1688|https://qr.1688.com/s/GUd3jpse||7.80-82.25|源头厂家，(出租屋)防水防尘
+简易鞋柜|浙江玥然|办公家具|up推荐|1688|https://qr.1688.com/s/GUd3jpse||7.80-82.25|(出租屋)防水防尘
 
 简易衣柜||办公家具|up推荐|拼多多||images/ep16/b.webp|10-100|搜索简易衣柜；要求：结构为：钢管、无纺布，店铺5-6年（出租屋）无头部公司
 
@@ -340,7 +340,7 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 5~8岁大童衣服|巴拉巴拉|服饰内衣|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=4e9b01zY3M||49.9-119.9|
 
-0~1岁婴儿学步鞋|婴之行|鞋类箱包|up推荐|天猫|https://m.tb.cn/h.jQdObbJQdS0F2Co||4.93-33.9|
+0~1岁婴儿学步鞋|婴之行|鞋类箱包|up推荐|淘宝|https://m.tb.cn/h.jQdObbJQdS0F2Co||4.93-33.9|
 
 11月-10岁童鞋|巴布豆|鞋类箱包|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=AoOMvLRwEh||34-329|
 
@@ -354,9 +354,9 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 第十九期|https://www.bilibili.com/video/BV15MxezKETe/
 
-首饰收纳盒|潮州市尚品生活用品有限公司|美妆工具|up推荐|1688|https://qr.1688.com/s/AmhgYfV0 ||2-73|源头厂家
+首饰收纳盒|潮州市尚品生活用品有限公司|美妆工具|up推荐|1688|https://qr.1688.com/s/AmhgYfV0 ||2-73|
 
-收纳箱|金华市华轩日用品有限公司(义乌市兴银家居用品有限公司)|鞋类箱包|up推荐|1688|https://qr.1688.com/s/AT7oJUX7||1-30|源头厂家
+收纳箱|金华市华轩日用品有限公司(义乌市兴银家居用品有限公司)|鞋类箱包|up推荐|1688|https://qr.1688.com/s/AT7oJUX7||1-30|
 
 秋衣秋裤(价格适中)|蝶安芬|服饰内衣|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=yY9pnyFM3H||24.9-99.9|
 
@@ -364,23 +364,23 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 第二十期|https://www.bilibili.com/video/BV1RP47zoEt3/
 
-宿舍床帘|江苏云锦家纺有限公司|家居日用|up推荐|1688|https://qr.1688.com/s/c6LFUCT2||13.9-19.8|源头厂家
+宿舍床帘|江苏云锦家纺有限公司|家居日用|up推荐|1688|https://qr.1688.com/s/c6LFUCT2||13.9-19.8|
 
 宿舍床帘(价格偏高)|半弦月|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=dEG3OkPzxO||436-536|
 
-窗帘|浙江小轩窗家居股份有限公司|家居日用|up推荐|1688|https://qr.1688.com/s/T8w7QqNR||6.66-378|源头厂家
+窗帘|浙江小轩窗家居股份有限公司|家居日用|up推荐|1688|https://qr.1688.com/s/T8w7QqNR||6.66-378|
 
 电热毯|彩虹|家居日用|up推荐|淘宝|https://m.tb.cn/h.jiFHrHTO4WJmW1Z||65-657|
 
 保温瓶|吉祥鸟|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=ONkQqxu21D|images/ep20/a.webp|42.79|
 
-女包|广州湘露皮具有限公司|鞋类箱包|up推荐|1688|https://qr.1688.com/s/iYFcQQxt||62-295|源头厂家
+女包|广州湘露皮具有限公司|鞋类箱包|up推荐|1688|https://qr.1688.com/s/iYFcQQxt||62-295|
 
-女包|深圳乐风时尚箱包有限公司(广州乐风皮具有限公司)|鞋类箱包|up推荐|1688|https://qr.1688.com/s/DPYF7oiA||51-338|源头厂家
+女包|深圳乐风时尚箱包有限公司(广州乐风皮具有限公司)|鞋类箱包|up推荐|1688|https://qr.1688.com/s/DPYF7oiA||51-338|
 
-女包|广州思牧皮具有限公司|鞋类箱包|up推荐|1688|https://qr.1688.com/s/K6yskIYT||75-1190|源头厂家
+女包|广州思牧皮具有限公司|鞋类箱包|up推荐|1688|https://qr.1688.com/s/K6yskIYT||75-1190|
 
-女装|范思蓝恩|服饰内衣|up推荐|天猫|https://m.tb.cn/h.jRA2OkJ0RvwUci4||59-5160|针织衫(衣服起球)
+女装|范思蓝恩|服饰内衣|up推荐|淘宝|https://m.tb.cn/h.jRA2OkJ0RvwUci4||59-5160|针织衫(衣服起球)
 
 女装|羊城故事|服饰内衣|up推荐|淘宝|https://m.tb.cn/h.jRAUHcOkhHxV66f||22-1334|毛衣、针织衫(衣服起球)
 
@@ -408,7 +408,7 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 食物温度计|得力|家居日用|up推荐官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=XeHecbDG4W|images/ep21/h.webp|27.9|
 
-沙发垫|浦江县羽宏家居工艺品厂|家居日用|up推荐|1688|https://qr.1688.com/s/dElLgO5A||20-48|20年源头厂家
+沙发垫|浦江县羽宏家居工艺品厂|家居日用|up推荐|1688|https://qr.1688.com/s/dElLgO5A||20-48|
 
 飘窗垫|碧灵秀|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=KQi4PPOz5I||5-99|需定制
 
@@ -452,9 +452,9 @@ U型枕|POE居家布艺|家居日用|up推荐|拼多多|https://mobile.yangkeduo
 
 珊瑚绒袜|纽棉实力工厂店|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=whAORE590j|images/ep24/a.webp|6.31|优先推荐珊瑚绒，感觉好
 
-冬日保暖居家服|芬腾|服饰内衣|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=OkVE0Uc5bY|images/ep24/b.webp|143.1|一公斤左右
+冬日保暖睡衣|芬腾|服饰内衣|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=OkVE0Uc5bY|images/ep24/b.webp|143.1|一公斤左右
 
-冬日保暖居家服|芬腾|服饰内衣|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=OkVE0Uc5bY|images/ep24/b1.webp|159|一公斤左右
+冬日保暖睡衣|芬腾|服饰内衣|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=OkVE0Uc5bY|images/ep24/b1.webp|159|一公斤左右
 
 毛毯(冬天)|三利|家居日用|up推荐官方下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=6aiFXUzSwA|images/ep24/c.webp|11.2|
 
@@ -596,11 +596,11 @@ u型枕(价格偏高)|睡猫|家居日用|up推荐|拼多多|https://mobile.yang
 
 第三十三期|https://www.bilibili.com/video/BV15gygBaEqE/
 
-居家服|芬腾|服饰内衣|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=maOSveAO4A|images/ep33/a.webp|289|暖和、买防静电的。客服态度不好
+睡衣|芬腾|服饰内衣|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=maOSveAO4A|images/ep33/a.webp|289|
 
 吹风机|doco吹风机|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=wMM4gnporF|images/ep33/b.webp|124.74|
 
-珊瑚绒袜|诸暨坤绒针织有限公司(诸暨坤绒针织有限公司)|家居日用|up推荐|1688|https://qr.1688.com/s/nrPr0NkH||2.1-28.8|源头厂家，粉丝反馈
+珊瑚绒袜|诸暨坤绒针织有限公司(诸暨坤绒针织有限公司)|家居日用|up推荐|1688|https://qr.1688.com/s/nrPr0NkH||2.1-28.8|第二十九期提及
 
 婴儿车|YQUQY|母婴用品|up推荐|淘宝|https://m.tb.cn/h.j7BhGMTN4O2mFaN|images/ep18/c.webp|424|粉丝反馈
 
@@ -624,9 +624,9 @@ u型枕(价格偏高)|睡猫|家居日用|up推荐|拼多多|https://mobile.yang
 
 第三十五期|https://www.bilibili.com/video/BV1pEUSBPEmX/
 
-牙膏(捡漏)|浙江泰康生物科技有限公司|洗护用品|up推荐|1688|https://qr.1688.com/s/A1RuuAl4||1.6-4.9|源头厂家，总公司11年。找限时价
+牙膏(捡漏)|浙江泰康生物科技有限公司|洗护用品|up推荐|1688|https://qr.1688.com/s/A1RuuAl4||1.6-4.9|总公司11年。找限时价
 
-牙膏(捡漏)|浙江泰康生物科技有限公司杭州分公司|洗护用品|up推荐|1688|https://qr.1688.com/s/mk1uioqn||3.6-13.9|源头厂家，分公司3年。找限时价
+牙膏(捡漏)|浙江泰康生物科技有限公司杭州分公司|洗护用品|up推荐|1688|https://qr.1688.com/s/mk1uioqn||3.6-13.9|分公司3年。找限时价
 
 小麦粉|腰站子|烹饪食材|up推荐|淘宝|https://m.tb.cn/h.j97oC897ARrYsjo||27.23-423.25|
 
@@ -638,7 +638,7 @@ u型枕(价格偏高)|睡猫|家居日用|up推荐|拼多多|https://mobile.yang
 
 珍珠(价格偏高)|阮仕|珠宝首饰|up推荐|淘宝|https://m.tb.cn/h.j9iggJGGEjOfcUA||168.75-84948.75|
 
-珍珠(价格实惠)|诸暨市纤盼珠宝厂(现更名:诸暨市纤盼珠宝有限公司)|珠宝首饰|up推荐|1688|https://qr.1688.com/s/OJxtlwUR||1-1587|源头厂家
+珍珠(价格实惠)|诸暨市纤盼珠宝厂(现更名:诸暨市纤盼珠宝有限公司)|珠宝首饰|up推荐|1688|https://qr.1688.com/s/OJxtlwUR||1-1587|
 
 珍珠(价格适中)|京润珠宝|珠宝首饰|up推荐|淘宝|https://m.tb.cn/h.jjzGXbq8Qmzsq3g||79.75-99848.75|
 
@@ -774,7 +774,7 @@ u型枕(价格偏高)|睡猫|家居日用|up推荐|拼多多|https://mobile.yang
 
 第四十六期|https://www.bilibili.com/video/BV1jJqzBYEyq/
 
-防晒口罩|义乌市色之彩日用品有限公司|洗护用品|粉丝分享|1688|https://qr.1688.com/s/Rw0rYB4b||3.55-17.5|第四十一期推荐的舒美佳代工厂，源头厂家
+防晒口罩|义乌市色之彩日用品有限公司|洗护用品|粉丝分享|1688|https://qr.1688.com/s/Rw0rYB4b||3.55-17.5|第四十一期推荐的舒美佳代工厂
 
 家务手套|东方红|家居日用|粉丝分享|拼多多||images/ep46/a.webp||
 
@@ -784,11 +784,11 @@ u型枕(价格偏高)|睡猫|家居日用|up推荐|拼多多|https://mobile.yang
 
 橙子|乔一乔好多橙|生鲜水果|粉丝自产|拼多多||||
 
-内裤|中山市逸龙族服饰有限公司(中山市檬下服饰有限公司)|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/sU4sCGWv||4.99-39.96|源头厂家
+内裤|中山市逸龙族服饰有限公司(中山市檬下服饰有限公司)|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/sU4sCGWv||4.99-39.96|
 
-跳绳(成人)|慈溪市灵动电子科技有限公司|健身器械|up推荐|1688|https://qr.1688.com/s/tW3jRXtd|images/ep47/a.webp|1.3-33.1|源头厂家
+跳绳(成人)|慈溪市灵动电子科技有限公司|健身器械|up推荐|1688|https://qr.1688.com/s/tW3jRXtd|images/ep47/a.webp|1.3-33.1|
 
-跳绳(儿童)|慈溪市灵动电子科技有限公司|健身器械|up推荐|1688|https://qr.1688.com/s/tW3jRXtd|images/ep47/b.webp|1.3-33.1|源头厂家
+跳绳(儿童)|慈溪市灵动电子科技有限公司|健身器械|up推荐|1688|https://qr.1688.com/s/tW3jRXtd|images/ep47/b.webp|1.3-33.1|
 
 第四十八期|https://www.bilibili.com/video/BV16JBLBuEVL/
 
@@ -796,7 +796,7 @@ u型枕(价格偏高)|睡猫|家居日用|up推荐|拼多多|https://mobile.yang
 
 仓储架子|皇球货架|办公家具|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=As0s4LaDSR||69.9-447|
 
-蹦床|浙江天之鑫控股有限公司|健身器械|up推荐|1688|https://qr.1688.com/s/GcmnxvY7||129-4068|源头厂家
+蹦床|浙江天之鑫控股有限公司|健身器械|up推荐|1688|https://qr.1688.com/s/GcmnxvY7||129-4068|
 
 雨衣|正雨雨衣|家居日用|粉丝反馈|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=OZr5YPa4wC|images/ep12/a.webp|54.9|第十二期提及
 
@@ -812,17 +812,17 @@ u型枕(价格偏高)|睡猫|家居日用|up推荐|拼多多|https://mobile.yang
 
 电蚊拍|康铭|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=66q8N2aIWU|images/ep49/b.webp|39|
 
-内衣|深圳市掌优科技管理有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/fW8o7YIS||27--76.2|源头厂家
+内衣|深圳市掌优科技管理有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/fW8o7YIS||27--76.2|
 
-睡衣|安丘市希丽诺服装经营部(安丘市东韵商贸有限公司)|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/ycBLEKrk|images/ep49/c.webp|70|源头厂家
+睡衣|安丘市希丽诺服装经营部(安丘市东韵商贸有限公司)|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/ycBLEKrk|images/ep49/c.webp|70|
 
 第五十期|https://www.bilibili.com/video/BV1BAvrBNEUw/
 
 双面海绵砂|洁立新|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=54G2Q1uKJF|images/ep50/a.webp|9.95|
 
-小腿袜|诸暨市娜小袜针织厂|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/JovoBpAJ||8.7-17|源头厂家
+小腿袜|诸暨市娜小袜针织厂|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/JovoBpAJ||8.7-17|
 
-过膝袜|诸暨市娜小袜针织厂|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/JovoBpAJ||10.3-24|源头厂家
+过膝袜|诸暨市娜小袜针织厂|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/JovoBpAJ||10.3-24|
 
 滑雪服|南恩|服饰内衣|up推荐|淘宝|https://m.tb.cn/h.jjs5jCt0ZWzzwMN||52.2-2318|
 
@@ -832,9 +832,9 @@ u型枕(价格偏高)|睡猫|家居日用|up推荐|拼多多|https://mobile.yang
 
 秋裤(女士)|铜牛|服饰内衣|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=OYiepsia2i|images/ep51/b.webp|55|
 
-双层纱家居服(薄)|义乌市晓岚服饰有限公司|服饰内衣|up推荐|1688|https://qr.1688.com/s/h4NGReYv||16-168|源头厂家
+双层纱家居服(薄)|义乌市晓岚服饰有限公司|服饰内衣|up推荐|1688|https://qr.1688.com/s/h4NGReYv||16-168|
 
-办公桌|泉州市天纵家具有限公司|办公家具|up推荐|1688|https://qr.1688.com/s/OStEsCK0||89-209.79|源头厂家
+办公桌|泉州市天纵家具有限公司|办公家具|up推荐|1688|https://qr.1688.com/s/OStEsCK0||89-209.79|
 
 第五十二期|https://www.bilibili.com/video/BV1rYvUBZEFH/
 
@@ -882,11 +882,11 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 包包收纳袋|spring in travel(福发家居)|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=BOPwvonNwX|images/ep54/f.webp|11.8|
 
-坐姿矫正带|永康市聚艺轩工贸有限公司|个人护理|up推荐|1688|https://qr.1688.com/s/973O5oOp||17.5-199.99|源头厂家
+坐姿矫正带|永康市聚艺轩工贸有限公司|个人护理|up推荐|1688|https://qr.1688.com/s/973O5oOp||17.5-199.99|
 
 第五十五期|https://www.bilibili.com/video/BV1H8iCBEEcg/
 
-护颈枕(价格优惠)|8H|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=RIwPPWpQJF|images/ep55/a.webp|79|
+枕头(价格优惠)|8H|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=RIwPPWpQJF|images/ep55/a.webp|79|
 
 垃圾袋|e洁|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=vnciPiP7zu|images/ep55/b.webp|8.76|第五十四期粉丝评论区
 
@@ -908,7 +908,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 玻璃碗|DURALEX|厨房用具|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=agbU6rJwTw|images/ep56/a.webp|35.63|
 
-男包|广州市雷樱皮具有限公司|鞋类箱包|up推荐|1688|https://qr.1688.com/s/mOXzxiWo|images/ep56/b.webp|158|源头厂家
+男包|广州市雷樱皮具有限公司|鞋类箱包|up推荐|1688|https://qr.1688.com/s/mOXzxiWo|images/ep56/b.webp|158|
 
 第五十七期|https://www.bilibili.com/video/BV1yF6dBwEwj/
 
@@ -1030,9 +1030,9 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 第六十七期|https://www.bilibili.com/video/BV1q9FpzyEKg/
 
-香料小店|秋香姑娘优选|烹饪食材|粉丝分享|淘宝|https://m.tb.cn/h.jkuVeDzKb7UsdlF||8.73-36.3|
+香料|秋香姑娘优选|烹饪食材|粉丝分享|淘宝|https://m.tb.cn/h.jkuVeDzKb7UsdlF||8.73-36.3|
 
-不粘油的 竹纤维抹布|妙洁|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=T3UHDEawn1|images/ep67/a.webp|11.9|
+竹纤维抹布(不粘油的)|妙洁|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=T3UHDEawn1|images/ep67/a.webp|11.9|
 
 厚实菜刀|卢大锤旗舰店|厨房用具|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=y8RLxShNeh||38-138|
 
@@ -1136,7 +1136,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 足弓鞋垫|迈高乐|运动户外|粉丝反馈|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=ST1epvUly5|images/ep10/a.webp|29.2|第十期提及
 
-买鞋垫的省钱小妙招|福鼎市迈高乐科技有限公司|运动户外|up推荐|1688|https://qr.1688.com/s/0UyDduOj||0.3-188|源头厂家，up推荐的两款爆米花和足弓鞋垫都有
+买鞋垫的省钱小妙招|福鼎市迈高乐科技有限公司|运动户外|up推荐|1688|https://qr.1688.com/s/0UyDduOj||0.3-188|up推荐的两款爆米花和足弓鞋垫都有
 
 烘鞋器(便携)|向物|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=j5mYjDvV5C|images/ep75/b.webp|88|
 
@@ -1154,7 +1154,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 山西手撕烤窝头(非油炸)|山西第七特产店|休闲零食|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Gp5qRISqYA|images/ep76/c.webp|5.83|
 
-黄豆酱||烹饪食材|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=wB2nf5u2sv|images/ep76/d.webp|26.9|
+黄豆酱|五农好调味品|烹饪食材|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=wB2nf5u2sv|images/ep76/d.webp|26.9|
 
 第七十七期|https://www.bilibili.com/video/BV1krPszKEyE/
 
@@ -1164,7 +1164,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 手摇呼啦圈||健身器械|up推荐|拼多多||images/ep77/b.webp||参考图片购买，买有灯的
 
-枕头|梦百合家居超级工厂|家居日用|up推荐|1688|https://qr.1688.com/s/QgUD9rEm|images/ep77/c.webp|37.62|源头厂家，8h三曲线护颈枕平替
+枕头|梦百合家居超级工厂|家居日用|up推荐|1688|https://qr.1688.com/s/QgUD9rEm|images/ep77/c.webp|37.62|8h三曲线护颈枕平替
 
 沥水篮|清清美|家居日用|up推荐官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=orHZm4Kybf|images/ep77/d.webp||
 
@@ -1240,7 +1240,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 第八十二期|https://www.bilibili.com/video/BV1ntXGBTE6G/
 
-防晒手套|义乌市谷登服饰有限公司|服饰内衣|up推荐|1688|https://qr.1688.com/s/OyVAii8C|images/ep82/a.webp|11.5|源头厂家
+防晒手套|义乌市谷登服饰有限公司|服饰内衣|up推荐|1688|https://qr.1688.com/s/OyVAii8C|images/ep82/a.webp|11.5|
 
 收纳箱|金华市华轩日用品有限公司(义乌市兴银家居用品有限公司)|鞋类箱包|粉丝反馈|1688|https://qr.1688.com/s/AT7oJUX7||1-30|第19期提及
 
@@ -1280,7 +1280,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 小风扇(夹式)|塔菲克|家居日用|粉丝分享|淘宝|https://m.tb.cn/h.jOsGm6btIVmGICB|images/ep84/a.webp|79|
 
-平板保护壳|深圳市福禄双喜实业有限公司|3C数码|粉丝分享|1688|https://qr.1688.com/s/y6MtHgEs||11-31|源头厂家
+平板保护壳|深圳市福禄双喜实业有限公司|3C数码|粉丝分享|1688|https://qr.1688.com/s/y6MtHgEs||11-31|
 
 第八十五期|https://www.bilibili.com/video/BV12SdBBZEBC/
 
@@ -1320,9 +1320,9 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 第八十七期|https://www.bilibili.com/video/BV1Uko9BkEjM/
 
-凉席|海门区吾折天纺织品厂|家居日用|粉丝分享|1688|https://qr.1688.com/s/OkQ0SFV6||89-259|源头厂家
+凉席|海门区吾折天纺织品厂|家居日用|粉丝分享|1688|https://qr.1688.com/s/OkQ0SFV6||89-259|
 
-夏凉被|海门区吾折天纺织品厂|家居日用|粉丝分享|1688|https://qr.1688.com/s/OkQ0SFV6||39.9-279|源头厂家
+夏凉被|海门区吾折天纺织品厂|家居日用|粉丝分享|1688|https://qr.1688.com/s/OkQ0SFV6||39.9-279|
 
 鞋架(简易)|海门区吾折天纺织品厂|办公家具|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=IU78ftfYL8|images/ep87/a.webp|64.6|
 
@@ -1332,9 +1332,9 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 第八十八期|https://www.bilibili.com/video/BV1GTdgB9Epp/
 
-电动车头盔|山东金钟罩防护用品有限公司|运动户外|粉丝分享|1688|https://qr.1688.com/s/Z5RRc7nN||25-28|源头厂家
+电动车头盔|山东金钟罩防护用品有限公司|运动户外|粉丝分享|1688|https://qr.1688.com/s/Z5RRc7nN||25-28|
 
-袜子(本命年红)|深圳市起创服饰有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/v2N75rQy|images/ep88/a.webp|4.3-44|源头厂家，2双起订
+袜子(本命年红)|深圳市起创服饰有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/v2N75rQy|images/ep88/a.webp|4.3-44|2双起订
 
 剃须刀|doco|个人护理|粉丝反馈|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=qg1Do5GQNH|images/ep79/d.webp|56.7|第七十九期提及
 
@@ -1344,7 +1344,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 电动牙刷|飞利浦|洗护用品|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=5lsJTwGF06||58.4-1799|
 
-电动牙刷头|深圳市新益美科技有限公司|洗护用品|粉丝分享|1688|https://qr.1688.com/s/58QoAxLP||1.16-89|源头厂家，适配大部分品牌
+电动牙刷头|深圳市新益美科技有限公司|洗护用品|粉丝分享|1688|https://qr.1688.com/s/58QoAxLP||1.16-89|适配大部分品牌
 
 第八十九期|https://www.bilibili.com/video/BV13T5v6xEBq/
 
@@ -1364,7 +1364,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 夏凉被|绒美生活家纺折扣店|家居日用|粉丝分享|小红书||||
 
-夏凉被|南通纯玉缘纺织品有限公司|家居日用|粉丝分享|1688|https://qr.1688.com/s/HAIC77eu|images/ep89/f2.webp|79.9|源头厂家
+夏凉被|南通纯玉缘纺织品有限公司|家居日用|粉丝分享|1688|https://qr.1688.com/s/HAIC77eu|images/ep89/f2.webp|79.9|
 
 夏凉被|臭卖四件套的(二狗版)的店|家居日用|粉丝分享|小红书||||.
 
@@ -1374,9 +1374,9 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 第九十期|https://www.bilibili.com/video/BV1FELG6CEEf/
 
-女包|广州乐风皮具有限公司|鞋类箱包|粉丝反馈|1688|https://qr.1688.com/s/DPYF7oiA||51-338|第二十期提及,源头厂家
+女包|广州乐风皮具有限公司|鞋类箱包|粉丝反馈|1688|https://qr.1688.com/s/DPYF7oiA||51-338|第二十期提及
 
-女包|广州湘露皮具有限公司|鞋类箱包|粉丝反馈|1688|https://qr.1688.com/s/iYFcQQxt||62-295|第二十期提及,源头厂家
+女包|广州湘露皮具有限公司|鞋类箱包|粉丝反馈|1688|https://qr.1688.com/s/iYFcQQxt||62-295|第二十期提及
 
 瑜伽垫||健身器械|粉丝分享|拼多多||||品牌无所谓，第八期讲解过
 
@@ -1516,7 +1516,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 护膝|特步|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=wFE4WmnmG4|images/ep100/c.webp|15.89|
 
-湿巾||洗护用品|粉丝分享|拼多多||images/ep100/d.webp||
+湿巾|虹派|洗护用品|粉丝分享|拼多多||images/ep100/d.webp||
 
 湿巾(酒精)|吉客|洗护用品|粉丝分享|拼多多||images/ep100/e.webp||
 
@@ -1724,9 +1724,172 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 豆油皮|菜园小记|烹饪食材|UP推荐|拼多多|https://m.tb.cn/h.jJxsuNweqp9TiPy|images/ep112/d.webp|16.8|
 
-白瓷|慢作生活馆|厨房用具|UP推荐|拼多多|https://m.tb.cn/h.jqe8bnheYCGxJ3p||6.6-1099|
+白瓷|慢作生活馆|厨房用具|UP推荐|淘宝|https://m.tb.cn/h.jqe8bnheYCGxJ3p||6.6-1099|
 
 除湿机|欧井|家居日用|粉丝反馈|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=t3iU00k6ty|images/ep75/c.webp||第十六、七十五期提及；产品升级
+
+第一百一十三期|https://www.bilibili.com/video/BV1a68z6VEow/
+
+皮筋头绳|优客屈代|服饰内衣|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=IbGh4tr30T|images/ep113/a.webp|10.65|
+
+口粮茶叶(黄山毛峰)|谷徽韵旗舰店|即食代餐|粉丝分享|淘宝|https://m.tb.cn/h.jqM8ZhVSygkamUI|images/ep113/b.webp|9.71-2357.4|
+
+浴巾(速干)|凤然户外运动|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=LPxobItGsu|images/ep113/c.webp|9.79|
+
+溜溜椅|地天泰家具工厂店|办公家具|粉丝分享|拼多多||images/ep113/d.webp||店铺下架
+
+洗碗布(不粘油的)|妙洁|家居日用|粉丝反馈|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=T3UHDEawn1|images/ep67/a.webp|11.9|第六十七期提及
+
+第一百一十四期|https://www.bilibili.com/video/BV1h78m6wE7Q/
+
+湿巾(酒精)|吉客|洗护用品|粉丝分享|拼多多||images/ep100/e.webp||第一百期提及
+
+湿巾|虹派|洗护用品|粉丝分享|拼多多||images/ep100/d.webp||第一百期提及
+
+鞋刷|妙邦家居自营店|洗护用品|粉丝分享|淘宝|https://m.tb.cn/h.jLwkWckoHJuceB5|images/ep105/a.webp|6.99|第一百零五期提及
+
+沥水篮|清清美|家居日用|up推荐官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=orHZm4Kybf|images/ep77/d.webp||第七十七期提及
+
+茶渣桶|禧天龙|厨房用具|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=gCGahGfwd4|images/ep114/a.webp|18.9|
+
+第一百一十五期|https://www.bilibili.com/video/BV15otU6iEVw/
+
+全身镜(价格适中)|伊图旗舰店|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=mZkG3v1SNF|images/ep115/a.webp|49起|
+
+全身镜(价格适中)|BOLEN|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=purzcDA15V||97-989|第十三期提及
+
+床上桌|春艺家居|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=eAzMAUGxwA|images/ep115/b.webp|15.5-30|橱柜分层架替代床上桌
+
+台灯|尊魅宣灯具官方旗舰店|照明灯具|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=W7Zm5dQluY|images/ep115/c.webp|86.9|
+
+台灯|泰格信|照明灯具|粉丝反馈|淘宝|https://m.tb.cn/h.jNw1ITs47ESO8iw|images/ep94/b.webp|39.8|第九十四期提及
+
+衣领净|绿伞|洗护用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=QFsmzxTxSs|images/ep115/d.webp|9.9起|
+
+衣领净|氧净|洗护用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=9xFGJD49sm|images/ep115/e.webp|6.05起|
+
+洗衣液|绿伞|洗护用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=QFsmzxTxSs|images/ep115/f.webp|24.9起|
+
+晾衣架|妈妈手家装主材官方旗舰店|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=32RZLXsEPG|images/ep115/g.webp|96|
+
+衣架|九秋颜家居生活官方旗舰店|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=1AelcpOVA9|images/ep115/h.webp|9.5起|
+
+第一百一十六期|https://www.bilibili.com/video/BV1FCYs6dEPo/
+
+枕头|8H|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=RIwPPWpQJF|images/ep55/a.webp|79|第五十五期提及
+
+鞋刷|妙邦家居自营店|洗护用品|粉丝分享|淘宝|https://m.tb.cn/h.jLwkWckoHJuceB5|images/ep105/a.webp|6.99|第一百零五、第一百一十四期提及
+
+卷尺|德力西|家居日用|up推荐官方下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=17NzBZBowb|images/ep74/b.webp||第七十四、一百零七期提及
+
+美工刀|得力|家居日用|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=51q6xZOu2I|images/ep116/a.webp|4.1起|
+
+小电锅(一人)|利仁|厨房用具|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=JZPDHl7p0d|images/ep100/a.webp|64|第一百期提及
+
+防臭地漏(价格适中)|FaSoLa|家居日用|粉丝反馈|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=GJ1WEgxRAS|images/ep55/c.webp|8.42|第五十五、八十三期提及
+
+第一百一十七期|https://www.bilibili.com/video/BV1C8eK61E6d/
+
+抓绒衣|制者|服饰内衣|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=1nGyd3bqDF|images/ep117/a.webp|69|选薄款
+
+卫衣|崔万志|服饰内衣|UP推荐|抖音||images/ep117/b.webp|59.9|
+
+秋裤(男士)|铜牛|服饰内衣|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=OYiepsia2i|images/ep51/a.webp|59|第五十一期提及
+
+棉服(南方)||服饰内衣|UP推荐|拼多多||||无品牌要求，材质为3M新雪丽棉。有假货，谨慎购买
+
+睡衣(秋冬)|芬腾|服饰内衣|UP推荐|拼多多||||秋天：上下加起来克重300克左右；冬天：上下加起来克重1000克；口袋：斜开口
+
+睡衣(秋冬)|安之伴|服饰内衣|UP推荐|拼多多||||秋天：上下加起来克重300克左右；冬天：上下加起来克重1000克；口袋：斜开口
+
+棉拖|朴西|鞋类箱包|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=hBWMtnZ5R4||25.8-99.8|第十七期提及
+
+棉拖|CHIKOKU|鞋类箱包|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=7ZxMMbtcDX||37.87-124|第四十二期提及
+
+珊瑚绒袜|纽棉实力工厂店|家居日用|up推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=whAORE590j|images/ep24/a.webp|6.31|第二十四期提及
+
+珊瑚绒袜|诸暨坤绒针织有限公司(诸暨坤绒针织有限公司)|家居日用|up推荐|1688|https://qr.1688.com/s/nrPr0NkH||2.1-28.8|第二十九、三十三期提及
+
+第一百一十八期|https://www.bilibili.com/video/BV1d1Hj6wEJ5/
+
+智能指纹锁|德施曼|家居日用|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=LZAcYUNANZ|images/ep118/a.webp|335|
+
+热水器|海尔|家居日用|UP推荐官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=IMZ4489eOu|images/ep118/b.webp||
+
+洗衣机|海尔|家居日用|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=IMZ4489eOu|images/ep118/c.webp|889|
+
+床|美梦依|办公家具|UP推荐官网下架|拼多多||||
+
+床垫|8H|家居日用|UP推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=gJyiH3kQl7|images/ep118/d.webp|271|
+
+空调(华凌神机二代pro)|WAHIN/华凌|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=rmm87mDhQx|images/ep97/a.webp|2049|第九十七期提及
+
+热水袋||家居日用|UP推荐|拼多多||||优先搜：食品级硅胶热水袋
+
+电热毯、水暖|彩虹|家居日用|up推荐|淘宝|https://m.tb.cn/h.j8AmAjhFdQ0TQqx||65-416.65|第二十五期提及
+
+挡风被(北方)|富路安(富路安富路安运动配件专卖店)|家居日用|up推荐|抖音||images/ep23/a.webp|41.6|第二十三期提及
+
+挡风被(南方)|浪漫美西|家居日用|up推荐|抖音||images/ep9/dangfengbei.webp|50-60|第九期提及
+
+加湿器(小型)|卡斐乐|家居日用|UP推荐官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=oFJHNk2Y1d|images/ep118/e.webp||
+
+第一百一十九期|https://www.bilibili.com/video/BV1wAJ96zEL8/
+
+家具日用品|义乌市履信家居用品有限公司|家居日用|粉丝分享|1688|https://qr.1688.com/s/sgwq3pi0||0.58-282.39|fasola源头厂家
+
+保温杯(陶瓷内胆)|carote卡罗特|家居日用|粉丝分享|淘宝|https://m.tb.cn/h.jIYvwdjnRl9V4OV|images/ep119/a.webp|69|
+
+床帘|美家居家布艺|家居日用|粉丝分享|拼多多||||店铺下架
+
+充电宝|安克|3C数码|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Tq6KtSmfuv|images/ep119/b.webp|299|
+
+暖手宝(汤婆子)|欣梦汤婆子商行|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=lPLQmmeeAG|images/ep119/c.webp|31.5-54|
+
+第一百二十期|https://www.bilibili.com/video/BV17Bnh6gEvQ/
+
+秋衣、秋裤|江阴静体天心服饰有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/oneiRzcL||21-138|
+
+男装|广州允石服饰有限公司|服饰内衣|UP推荐|1688|https://qr.1688.com/s/4FJAkBo7||21-569|
+
+花洒|得尔美|家居日用|粉丝反馈|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=StzOZoKHBv|images/ep11/a1.webp|79|第十一、八十九期提及
+
+高压锅(明火)|双喜|厨房用具|UP推荐|拼多多|https://m.tb.cn/h.jKC1vvfrrJ5kkDM|images/ep120/a.webp|199.4起|
+
+电脑包|Bagasin数码配件官方旗舰店|办公家具|粉丝分享|拼多多||||店铺下架
+
+烤脚器|雪峰源小店|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=bUUjRw5nLT|images/ep120/b.webp|68|
+
+第一百二十一期|https://www.bilibili.com/video/BV14knR6REYN/
+
+感应灯(磁吸)|LYRIDZ凌瞳智创专卖店|照明灯具|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=j1iVKRHwLF|images/ep121/a.webp|29.8|
+
+空气炸锅(V589)|九阳|厨房用具|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=76gq45Wy58|images/ep121/b.webp|479|缺点：软件操作繁琐
+
+羊毛袜|佛山两只狼袜业有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/OjLYUb5H||13-28|
+
+第一百二十二期|https://www.bilibili.com/video/BV17h4n6oE4q/
+
+护腰带|PANAPOPO|个人护理|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Sa936IyTGl|images/ep122/a.webp|59|
+
+头盔|犇犇头盔精选|运动户外|粉丝分享|淘宝|https://m.tb.cn/h.jIdXreO72dI6K3z|images/ep122/b.webp|54.5|
+
+毛球修剪器|居家商贸|家居日用|粉丝分享|淘宝|https://m.tb.cn/h.jKz9uVUDVY9zk2v|images/ep122/c.webp|24.8起|
+
+喷壶(电动)|爱图腾|家居日用|粉丝分享|淘宝|https://m.tb.cn/h.jpuH3drywnx1z15|images/ep122/d.webp|68起|
+
+长款羽绒服(北方)|AIZAN艾赞羽绒|服饰内衣|粉丝分享|淘宝|https://m.tb.cn/h.jpuFbjxW8Kx1Yn8||258-999|
+
+香料小店|秋香姑娘优选|烹饪食材|粉丝分享|淘宝|https://m.tb.cn/h.jkuVeDzKb7UsdlF||8.73-36.3|第六十七期提及
+
+
+
+
+
+
+
+
+
 
 
 
