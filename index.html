@@ -46,6 +46,9 @@
                 <div class="filter-top">
                     <div id="mainTabs" class="main-tabs" role="tablist" aria-label="内容分区"></div>
                     <div id="groupNavArea" class="group-nav-area"></div>
+                    <button type="button" class="nav-search-btn" id="navSearchBtn" title="搜索好物" aria-label="回到顶部搜索">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    </button>
                 </div>
                 <div class="nav-wrapper">
                     <div id="fixedNavArea" class="fixed-nav-area"></div>
@@ -69,6 +72,8 @@
                 <span id="footCount" class="foot-count">好物清单</span>
             </div>
             <div class="foot-links">
+                <button id="footBlockBtn" type="button">封杀名单<span id="blockCount"></span></button>
+                <button id="footReportBtn" type="button">链接反馈<span id="reportCount"></span></button>
                 <button id="footDisclaimerBtn" type="button">免责声明</button>
                 <a href="https://space.bilibili.com/1787334500" target="_blank" rel="noopener">B站主页</a>
             </div>
@@ -94,6 +99,56 @@
         </div>
     </div>
 
+    <div id="reportModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="reportTitle">链接反馈</h2>
+                <button class="close-btn" id="closeReportBtn" aria-label="关闭">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="reportBody"></div>
+            <div class="modal-footer report-footer">
+                <button class="ghost-btn" id="copyReportsBtn" type="button">复制全部</button>
+                <button class="ghost-btn" id="clearReportsBtn" type="button">清空记录</button>
+                <button class="confirm-btn" id="closeReportFootBtn" type="button">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="blockModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="blockTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="blockTitle">封杀名单</h2>
+                <button class="close-btn" id="closeBlockBtn" aria-label="关闭">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="block-tip">填品牌名和物品名（至少一项），写一句下架原因。封杀后这张卡会盖上一道黑封条、写明原因，购买链接和整卡点击一起断开。</p>
+                <form class="block-form" id="blockForm" autocomplete="off">
+                    <div class="bf-row">
+                        <label class="bf-field"><span>品牌名称</span><input id="blockBrand" type="text" placeholder="可留空"></label>
+                        <label class="bf-field"><span>物品名称</span><input id="blockName" type="text" placeholder="可留空"></label>
+                    </div>
+                    <label class="bf-field"><span>下架原因</span>
+                        <textarea id="blockReason" rows="2" placeholder="例如：抽检不合格，已全渠道下架"></textarea>
+                    </label>
+                    <div class="bf-actions">
+                        <span class="bf-hint">两个都填 = 都命中才封；只填一个 = 按那个封</span>
+                        <button type="submit" class="confirm-btn">加入名单</button>
+                    </div>
+                </form>
+                <div id="blockBody" class="block-body"></div>
+                <p class="block-note">这里加的条目只存在这台设备。要让所有访客都看到，点「复制名单代码」，贴进 <code>js/blocklist.js</code> 的数组里。</p>
+            </div>
+            <div class="modal-footer report-footer">
+                <button class="ghost-btn" id="copyBlockCodeBtn" type="button">复制名单代码</button>
+                <button class="confirm-btn" id="closeBlockFootBtn" type="button">关闭</button>
+            </div>
+        </div>
+    </div>
+
     <div id="imagePreviewModal" class="image-preview-modal" role="dialog" aria-modal="true" aria-label="商品大图预览">
         <div class="image-preview-content">
             <button class="close-preview-btn" id="closePreviewBtn" aria-label="关闭预览">
@@ -110,7 +165,8 @@
 
     <script src="js/data.js"></script>
     <script src="js/special_data.js"></script>
-    <script src="js/share_data.js"></script> <!-- 新增的分享数据 -->
+    <!-- js/share_data.js 暂不加载：数据先留着，需要时再接第三个分区 -->
+    <script src="js/blocklist.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/state.js"></script>
     <script src="js/ui.js"></script>
