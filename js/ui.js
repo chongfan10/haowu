@@ -183,7 +183,7 @@ window.UI = (function () {
                 if (state.platform !== 'all' && (window.platformOf(item.platform)?.key || '') !== state.platform) return;
                 if (state.rec !== 'all' && window.App.recBucket(item) !== state.rec) return;
                 const matchCat = state.keyword || state.category === 'all' || item.category === state.category;
-                    // 状态词也能搜：输入「下架」「封杀」「缺货」直接筛出对应卡片，封杀原因同样可搜
+                    // 状态词也能搜：输入「下架」「缺货」直接筛出对应卡片
                     const st = window.goodsStatus(item);
                     const matchSearch = !state.keyword
                         || window.fuzzyMatch(item.name, state.keyword)
@@ -286,7 +286,7 @@ window.UI = (function () {
         const hasImg = item.image && window.isSafeUrl(item.image);
         const title = window.splitTitle(item.name);
         
-        /* 封杀的东西不再给出口：链接、复制、反馈全收掉，整卡也点不动 */
+        /* 封杀的东西不再给出口：链接、整卡点击一起断开，页面上只留警示与原因 */
         const safeUrl = blocked ? '' : (window.isSafeUrl(item.url) ? item.url : (window.isSafeUrl(item.videoUrl) ? item.videoUrl : ''));
         // 店铺没了和单品没了是两件事：前者要换店，后者要换链接。链接文案跟着改口
         // 缺货只是暂时，不必压暗整卡，免得看着像已经废了
@@ -297,17 +297,13 @@ window.UI = (function () {
         const linkIcon = item.url ? window.icons.link : (item.videoUrl ? window.icons.bili : window.icons.link);
         /* 微信里点外链基本跳不动，主按钮直接改成「复制链接」，省得点了没反应 */
         const linkHTML = blocked
-            ? `<span class="card-link blocked-link" title="已封杀：${window.escapeHTML(status.note)}">${window.icons.ban}不再推荐</span>`
+            ? `<span class="card-link blocked-link">不再推荐</span>`
             : !safeUrl
             ? `<span class="card-link disabled">暂无链接</span>`
             : window.IN_WECHAT
                 ? `<button type="button" class="card-link copy-link" data-copy="${window.escapeHTML(safeUrl)}"
                     data-copy-label="链接，请在浏览器中打开" title="微信里跳不动，复制后用浏览器打开" aria-label="复制购买链接">${window.icons.copy}复制链接</button>`
                 : `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="card-link">${linkIcon}${linkLabel}</a>`;
-        const blockBrand = (item.brand && item.brand !== '暂无描述') ? item.brand : '';
-        const blockBtn = (isSpecial || blocked) ? '' : `<button type="button" class="block-btn" data-block-brand="${window.escapeHTML(blockBrand)}"
-            data-block-name="${window.escapeHTML(item.name || '')}" title="封杀这件产品"
-            aria-label="封杀这件产品">${window.icons.ban}</button>`;
 
         const media = isSpecial ? { tone: 'vague', cap: item.category, sub: '见视频', short: item.category } : window.mediaNote(item);
         const episodeTag = (state.episode === 'all' || state.keyword) ? `<button class="tag episode btn-episode" data-episode="${item.episodeTag}" title="切换到 ${item.episodeTag}">${window.shortEpisode(item.episodeTag)}</button>` : '';
@@ -349,15 +345,7 @@ window.UI = (function () {
                     ${window.hasComment(item.comment) ? `<div class="card-comment"><span class="cmt-label">视频评论</span>${window.highlightText(item.comment, state.keyword)}</div>` : ''}
                     <div class="card-footer">
                         <span class="card-meta"><span class="card-platform">${platform}</span>${sourceTag}</span>
-                        <span class="card-actions">
-                            ${safeUrl && !window.IN_WECHAT ? `<button type="button" class="copy-btn" data-copy="${window.escapeHTML(safeUrl)}"
-                                data-copy-label="链接，去浏览器打开" title="复制购买链接" aria-label="复制购买链接">${window.icons.copy}</button>` : ''}
-                            ${safeUrl ? `<button type="button" class="report-btn" data-report-url="${window.escapeHTML(safeUrl)}"
-                                data-report-name="${window.escapeHTML(item.name)}" data-report-ep="${window.escapeHTML(item.episodeTag || '')}"
-                                title="链接打不开？点一下记下来" aria-label="反馈链接失效">${window.icons.flag}</button>` : ''}
-                            ${blockBtn}
-                            ${linkHTML}
-                        </span>
+                        ${linkHTML}
                     </div>
                 </div>
             </article>`;
@@ -471,159 +459,9 @@ window.UI = (function () {
         toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
     }
 
-    /* ==========================================================
-       链接反馈：静态站没有后端，报错先落在本机，页脚能翻出来一次性复制给站长
-       ========================================================== */
-    const REPORT_KEY = 'badLinkReports';
-    const reportModal = $('reportModal');
-    const reportBody = $('reportBody');
-    const reportCount = $('reportCount');
-
-    function readReports() {
-        try {
-            const list = JSON.parse(localStorage.getItem(REPORT_KEY));
-            return Array.isArray(list) ? list : [];
-        } catch (e) { return []; }
-    }
-
-    function writeReports(list) {
-        try { localStorage.setItem(REPORT_KEY, JSON.stringify(list)); } catch (e) { }
-        renderReportEntry();
-    }
-
-    function reportsText(list) {
-        return list.map(r => `${r.ep ? r.ep + '｜' : ''}${r.name}｜${r.url}`).join('\n');
-    }
-
-    /* 页脚那个入口要一直显示条数，不然用户记完就找不到了 */
-    function renderReportEntry() {
-        if (!reportCount) return;
-        const n = readReports().length;
-        reportCount.textContent = n ? ` (${n})` : '';
-    }
-
-    function renderReportList() {
-        if (!reportBody) return;
-        const list = readReports();
-        if (!list.length) {
-            reportBody.innerHTML = `<p class="report-empty">还没有反馈。遇到打不开的链接，点卡片底部的旗子图标就会记在这里（只存在你这台设备上）。</p>`;
-            return;
-        }
-        reportBody.innerHTML = `<div class="report-list">${list.map((r, i) => `
-            <div class="report-row">
-                <div class="report-main">
-                    <span class="report-ep">${window.escapeHTML(r.ep || '未标期数')}</span>
-                    <span class="report-name">${window.escapeHTML(r.name)}</span>
-                    <span class="report-url">${window.escapeHTML(r.url)}</span>
-                </div>
-                <button type="button" class="report-del" data-report-del="${i}" title="删掉这条">×</button>
-            </div>`).join('')}</div>`;
-    }
-
-    function addReport(btn) {
-        const url = btn.dataset.reportUrl;
-        if (!url) return;
-        const list = readReports().filter(r => r.url !== url);
-        const item = { ep: btn.dataset.reportEp || '', name: btn.dataset.reportName || '', url, at: Date.now() };
-        list.unshift(item);
-        writeReports(list.slice(0, 60));
-        btn.classList.add('is-done');
-        clearTimeout(btn._tt);
-        btn._tt = setTimeout(() => btn.classList.remove('is-done'), 1600);
-        window.copyText(`${item.ep}｜${item.name}｜${item.url}`)
-            .then(() => showToast('已记下并复制，可在页脚「链接反馈」里查看'))
-            .catch(() => showToast('已记下，可在页脚「链接反馈」里查看'));
-    }
-
-    function openReports() {
-        renderReportList();
-        showModal(reportModal);
-    }
-
-    /* ==========================================================
-       封杀名单：卡片上的禁止图标带出品牌/物品，站长只补一句原因。
-       落的条目先进本机，导出成代码贴进 js/blocklist.js 才对所有访客生效
-       ========================================================== */
-    const blockModal = $('blockModal');
-    const blockBody = $('blockBody');
-    const blockForm = $('blockForm');
-    const blockBrandInput = $('blockBrand');
-    const blockNameInput = $('blockName');
-    const blockReasonInput = $('blockReason');
-    const blockCount = $('blockCount');
-
-    function renderBlockEntry() {
-        if (!blockCount) return;
-        const n = window.blocks.count;
-        blockCount.textContent = n ? ` (${n})` : '';
-    }
-
-    function renderBlockList() {
-        if (!blockBody) return;
-        const list = window.blocks.all;
-        if (!list.length) {
-            blockBody.innerHTML = `<p class="report-empty">名单还是空的。填上面三项加一条，或点卡片右下角的禁止图标，品牌和物品名会自动带过来。</p>`;
-            return;
-        }
-        blockBody.innerHTML = `<div class="report-list">${list.map((b, i) => `
-            <div class="report-row block-row">
-                <div class="report-main">
-                    <span class="report-name">${window.escapeHTML([b.brand, b.name].filter(Boolean).join(' · ') || '未填名称')}</span>
-                    <span class="report-url block-reason">${window.escapeHTML(b.reason || '未填原因')}</span>
-                </div>
-                ${b.src === 'file'
-                    ? `<span class="block-src" title="这条写在 js/blocklist.js 里，改文件才能删">文件</span>`
-                    : `<button type="button" class="report-del" data-block-del="${i}" title="移出名单">×</button>`}
-            </div>`).join('')}</div>`;
-    }
-
-    function openBlock(prefill = {}) {
-        if (blockBrandInput) blockBrandInput.value = prefill.brand || '';
-        if (blockNameInput) blockNameInput.value = prefill.name || '';
-        if (blockReasonInput) blockReasonInput.value = '';
-        renderBlockList();
-        renderBlockEntry();
-        showModal(blockModal);
-        // 从卡片进来时名称已经填好了，光标直接落到原因上
-        setTimeout(() => (prefill.name || prefill.brand ? blockReasonInput : blockBrandInput)?.focus(), 60);
-    }
-
-    function submitBlock() {
-        const r = window.blocks.add(
-            blockBrandInput?.value || '',
-            blockNameInput?.value || '',
-            blockReasonInput?.value || ''
-        );
-        showToast(r.msg);
-        if (!r.ok) return false;
-        if (blockBrandInput) blockBrandInput.value = '';
-        if (blockNameInput) blockNameInput.value = '';
-        if (blockReasonInput) blockReasonInput.value = '';
-        renderBlockList();
-        renderBlockEntry();
-        // 名单长了就滚到新增的那条，别让人以为没加上
-        blockBody?.firstElementChild?.scrollIntoView({ block: 'nearest' });
-        refreshAll();          // 封条、链接、搜索结果立即跟着变
-        return true;
-    }
-
-    function removeBlock(index) {
-        const r = window.blocks.remove(index);
-        showToast(r.msg);
-        renderBlockList();
-        renderBlockEntry();
-        refreshAll();
-    }
-
-    function blockCode() {
-        return window.blocks.toCode();
-    }
-
     return {
         refreshAll, renderPlatformStats, renderRecStats, renderTopTabs, renderGroupNav, renderFixedBtn, renderNav, renderCards,
         showModal, hideModal, openPreview, closePreview, showToast, focusables,
-        addReport, openReports, renderReportList, readReports, writeReports, reportsText, renderReportEntry,
-        openBlock, submitBlock, removeBlock, blockCode, renderBlockList, renderBlockEntry,
-        modal, imgPreviewModal, reportModal, blockModal
+        modal, imgPreviewModal
     };
 })();

@@ -7,9 +7,7 @@ window.icons = {
     link: `<svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>`,
     copy: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 18H8V7h11v16z"/></svg>`,
     check: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>`,
-    factory: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V11l5 3v-3l5 3V5h4v6l4-2.4V21H3z"/></svg>`,
-    flag: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>`,
-    ban: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM4 12a8 8 0 0 1 12.9-6.3L5.7 16.9A7.96 7.96 0 0 1 4 12zm8 8a7.96 7.96 0 0 1-4.9-1.7L18.3 7.1A8 8 0 0 1 12 20z"/></svg>`
+    factory: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V11l5 3v-3l5 3V5h4v6l4-2.4V21H3z"/></svg>`
 };
 
 /* 微信内置浏览器会拦掉拼多多/淘宝的外链，点「去看看」基本等于白点：
@@ -116,109 +114,37 @@ const SHOP_GONE_RE = /店铺(注销|下架|关闭|停业)|网店下架|关店|�
 const PRODUCT_GONE_RE = /下架(?!物品)/;   // 「处理瑕疵、下架物品」说的是店铺性质，不是这件商品
 const OUT_OF_STOCK_RE = /缺货|无货|售罄/;
 
-/* ==========================================================
-   封杀名单：js/blocklist.js 里写死的条目对每个访客都生效；
-   页面上临时加的只落在本机 localStorage。两份合成一份再匹配
-   ========================================================== */
-window.blocks = (function () {
-    const KEY = 'blockedGoods';
-    const clean = (b) => ({
+/* 封杀名单：条目写在 js/blocklist.js，格式是「品牌 + 产品名称 + 原因」。
+   两个字段都填 → 都要命中；只填一个 → 按那一个匹配（只填品牌就是封整店）。
+   比较前抹掉空格与括号标点：数据里「长款羽绒服(北方)」和卡片上「长款羽绒服 北方」算同一件 */
+const BLOCKED = (Array.isArray(window.blockedGoods) ? window.blockedGoods : [])
+    .map(b => ({
         brand: String((b && b.brand) || '').trim(),
         name: String((b && b.name) || '').trim(),
         reason: String((b && b.reason) || '').trim()
-    });
-    const valid = (b) => !!(b.brand || b.name);
-    const keyOf = (b) => `${b.brand}|${b.name}`.toLowerCase();
+    }))
+    .filter(b => b.brand || b.name);
 
-    const fromFile = (Array.isArray(window.blockedGoods) ? window.blockedGoods : [])
-        .map(b => ({ ...clean(b), src: 'file' })).filter(valid);
+const flatText = (s) => String(s || '')
+    .replace(/[\s()（）[\]【】「」『』·・,，.。:：;；!！?？~～\-—_/\\*]/g, '')
+    .toLowerCase();
 
-    function readLocal() {
-        try {
-            const arr = JSON.parse(localStorage.getItem(KEY) || '[]');
-            return (Array.isArray(arr) ? arr : [])
-                .map(b => ({ ...clean(b), src: 'local', at: Number(b.at) || 0 })).filter(valid);
-        } catch (e) { return []; }
-    }
-
-    let local = readLocal();
-    let merged = [];
-    /* 同品牌同物品算一条，文件里的优先——避免本地重复添加后卡片命中两次 */
-    function rebuild() {
-        const seen = new Set();
-        merged = [...fromFile, ...local].filter(b => {
-            const k = keyOf(b);
-            if (seen.has(k)) return false;
-            seen.add(k);
-            return true;
-        });
-    }
-    function saveLocal(list) {
-        local = list;
-        try { localStorage.setItem(KEY, JSON.stringify(list.map(({ brand, name, reason, at }) => ({ brand, name, reason, at })))); } catch (e) { }
-        rebuild();
-    }
-    rebuild();
-
-    function add(brand, name, reason) {
-        const b = clean({ brand, name, reason });
-        if (!b.brand && !b.name) return { ok: false, msg: '品牌名和物品名至少填一个' };
-        const k = keyOf(b);
-        if (merged.some(x => keyOf(x) === k)) {
-            return { ok: false, msg: merged.some(x => keyOf(x) === k && x.src === 'file') ? '这条已在封杀文件里了' : '这条已经封过了' };
-        }
-        saveLocal([{ ...b, at: Date.now() }, ...local].slice(0, 200));
-        return { ok: true, msg: `已封杀：${[b.brand, b.name].filter(Boolean).join(' · ')}` };
-    }
-
-    function remove(index) {
-        const target = merged[index];
-        if (!target) return { ok: false, msg: '条目不存在' };
-        if (target.src === 'file') return { ok: false, msg: '文件里的条目要去 js/blocklist.js 删' };
-        saveLocal(local.filter(x => keyOf(x) !== keyOf(target)));
-        return { ok: true, msg: '已移出名单' };
-    }
-
-    /* 导出成可直接贴回 blocklist.js 的代码：页面上试出来的结果，最后要落到文件里才算数 */
-    function toCode() {
-        const rows = merged.map(b =>
-            `    { brand: ${JSON.stringify(b.brand)}, name: ${JSON.stringify(b.name)}, reason: ${JSON.stringify(b.reason)} }`);
-        return `window.blockedGoods = [\n${rows.join(',\n')}${rows.length ? '\n' : ''}];\n`;
-    }
-
-    return {
-        get all() { return merged; },
-        get count() { return merged.length; },
-        add, remove, toCode
-    };
-})();
-
-/* 命中封杀名单就返回 blocked。两个字段都填时要求都命中，只填一个时按一个宽松匹配。
-   比较时抹掉空白和括号标点——数据里写「长款羽绒服(北方)」，卡片上显示「长款羽绒服 北方」，
-   照哪边抄都能对上 */
 window.findBlock = (item) => {
-    const list = window.blocks.all;
-    if (!list.length) return null;
-    const flat = (s) => String(s || '').replace(/[\s()（）[\]【】「」『』·・,，.。:：;；!！?？~～\-—_\/*]/g, '').toLowerCase();
-    const hay = flat(`${item.name || ''} ${item.brand || ''}`);
-    for (let i = 0; i < list.length; i++) {
-        const b = list[i];
-        if (b.brand && !hay.includes(flat(b.brand))) continue;
-        if (b.name && !hay.includes(flat(b.name))) continue;
-        return {
-            code: 'blocked',
-            label: '已封杀',
-            note: b.reason || '不再推荐',
-            brand: b.brand,
-            name: b.name
-        };
+    if (!BLOCKED.length) return null;
+    const hay = flatText(`${item.brand || ''} ${item.name || ''}`);
+    for (let i = 0; i < BLOCKED.length; i++) {
+        const b = BLOCKED[i];
+        if (b.brand && !hay.includes(flatText(b.brand))) continue;
+        if (b.name && !hay.includes(flatText(b.name))) continue;
+        return { brand: b.brand, name: b.name, reason: b.reason };
     }
     return null;
 };
 
 window.goodsStatus = (item) => {
-    const blocked = window.findBlock(item);
-    if (blocked) return blocked;
+    // 封杀排在最前：它盖过「下架」「缺货」这些平台状态，原因以名单里写的为准
+    const hit = window.findBlock(item);
+    if (hit) return { code: 'blocked', label: '已封杀', note: hit.reason || '不再推荐' };
     const text = `${item.rec || ''} ${item.comment || ''}`;
     if (SHOP_GONE_RE.test(text)) return { code: 'shop', label: '店铺已关闭', note: '全店停售，可换店找同款' };
     if (PRODUCT_GONE_RE.test(text)) return { code: 'product', label: '商品已下架', note: '官方店已下架，可能有新款' };

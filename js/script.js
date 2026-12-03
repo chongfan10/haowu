@@ -167,20 +167,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        /* 报一条失效链接：存本机 + 顺手复制给站长 */
-        const reportBtn = e.target.closest('.report-btn');
-        if (reportBtn) {
-            UI.addReport(reportBtn);
-            return;
-        }
-
-        /* 封杀：把这张卡的品牌和物品名带进弹窗，人只补一句原因 */
-        const blockBtn = e.target.closest('.block-btn');
-        if (blockBtn) {
-            UI.openBlock({ brand: blockBtn.dataset.blockBrand || '', name: blockBtn.dataset.blockName || '' });
-            return;
-        }
-
         /* 整张卡片都是「去看看」：页面上最常用的动作不该只有一个 66×24 的靶子。
            链接自己会跳，别再补一次（否则开两个标签页） */
         if (e.target.closest('a')) return;
@@ -267,72 +253,10 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     $('footDisclaimerBtn')?.addEventListener('click', () => UI.showModal(modal));
 
-    /* 链接反馈：本机记一份，页脚能翻出来一次性复制走 */
-    const reportModal = UI.reportModal;
-    const closeReports = () => UI.hideModal(reportModal);
-    $('footReportBtn').addEventListener('click', UI.openReports);
-    $('closeReportBtn').addEventListener('click', closeReports);
-    $('closeReportFootBtn').addEventListener('click', closeReports);
-    reportModal.addEventListener('click', (e) => { if (e.target === reportModal) closeReports(); });
-    $('copyReportsBtn').addEventListener('click', () => {
-        const list = UI.readReports();
-        if (!list.length) { UI.showToast('还没有反馈记录'); return; }
-        window.copyText(UI.reportsText(list))
-            .then(() => UI.showToast(`已复制 ${list.length} 条反馈`))
-            .catch(() => UI.showToast('复制失败，可长按选择'));
-    });
-    $('clearReportsBtn').addEventListener('click', () => {
-        if (!UI.readReports().length) { UI.showToast('还没有反馈记录'); return; }
-        UI.writeReports([]);
-        UI.renderReportList();
-        UI.showToast('已清空反馈记录');
-    });
-    $('reportBody').addEventListener('click', (e) => {
-        const del = e.target.closest('[data-report-del]');
-        if (!del) return;
-        const list = UI.readReports();
-        list.splice(Number(del.dataset.reportDel), 1);
-        UI.writeReports(list);
-        UI.renderReportList();
-    });
-    UI.renderReportEntry();
-
-    /* 封杀名单：表单提交、删条目、导出代码 */
-    const blockModal = UI.blockModal;
-    const closeBlock = () => UI.hideModal(blockModal);
-    $('footBlockBtn').addEventListener('click', () => UI.openBlock());
-    $('closeBlockBtn').addEventListener('click', closeBlock);
-    $('closeBlockFootBtn').addEventListener('click', closeBlock);
-    blockModal.addEventListener('click', (e) => { if (e.target === blockModal) closeBlock(); });
-    $('blockForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        UI.submitBlock();
-    });
-    /* 原因那栏想换行就换行，回车提交留给 Ctrl/⌘+Enter */
-    $('blockReason').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-            e.preventDefault();
-            UI.submitBlock();
-        }
-    });
-    $('blockBody').addEventListener('click', (e) => {
-        const del = e.target.closest('[data-block-del]');
-        if (del) UI.removeBlock(Number(del.dataset.blockDel));
-    });
-    $('copyBlockCodeBtn').addEventListener('click', () => {
-        const code = UI.blockCode();
-        window.copyText(code)
-            .then(() => UI.showToast('已复制，贴进 js/blocklist.js 即可全站生效'))
-            .catch(() => UI.showToast('复制失败，可长按选择'));
-    });
-    UI.renderBlockEntry();
-
     document.addEventListener('keydown', (e) => {
-        const open = [reportModal, blockModal, modal, imgPreviewModal].find(m => m.classList.contains('show'));
+        const open = [modal, imgPreviewModal].find(m => m.classList.contains('show'));
         if (e.key === 'Escape') {
             if (imgPreviewModal.classList.contains('show')) UI.closePreview();
-            else if (reportModal.classList.contains('show')) closeReports();
-            else if (blockModal.classList.contains('show')) closeBlock();
             else if (modal.classList.contains('show')) closeModal();
             else if (searchInput.value) {
                 searchInput.value = '';

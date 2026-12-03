@@ -723,25 +723,26 @@ nav button.active .nav-count { opacity: 0.72; }
 /* 浅底上再压透明度就糊了，说明行单独给足对比 */
 .status-out .cs-note { opacity: 1; color: var(--ink-3); }
 
-/* 封杀：不是「没货了」，是「这件东西不再推荐」。深黑斜纹 + 左侧印泥红边，
-   一眼就从上面三档里跳出来；原因是站长写的，独占一行完整说完，不截断 */
+/* 封杀：不是「没货了」，是「这件东西不再推荐」。深黑条 + 左侧印泥红边，
+   从上面三档里一眼跳出来；原因是名单里写的，独占一行完整说完，不截断 */
 .status-blocked {
-    background: repeating-linear-gradient(135deg, #151515 0 9px, #202020 9px 18px);
+    background: var(--ink);
     color: #FFF;
-    box-shadow: inset 3px 0 var(--stamp);
-    padding-left: 15px;
+    border-left: 3px solid var(--stamp);
 }
 
-.status-blocked b { color: #FFF; }
+.status-blocked b { color: #FFF; letter-spacing: 0.08em; }
 
 .status-blocked .cs-note {
     flex: 1 0 100%;
+    margin-top: 1px;
     opacity: 1;
-    color: rgba(255, 255, 255, 0.86);
+    color: rgba(255, 255, 255, 0.84);
     line-height: 1.55;
 }
 
-.card.is-blocked { border-color: var(--rule-2); }
+/* 封杀后整卡只作警示用：图压灰、价格划掉，不再有跳转 */
+.card.is-blocked { border-color: var(--ink-3); }
 .card.is-blocked .card-media img { filter: grayscale(1) opacity(0.35); }
 .card.is-blocked .card-title { color: var(--ink-2); }
 .card.is-blocked .card-price { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--rule); }
@@ -1191,65 +1192,12 @@ nav button.active .nav-count { opacity: 0.72; }
 .card-link.disabled { color: var(--ink-3); font-weight: 400; pointer-events: none; opacity: 0.7; }
 .card-link svg { width: 12px; height: 12px; fill: currentColor; }
 
-/* 封杀后没有出口：这行字不是链接，别给指针和悬停反馈 */
+/* 封杀后没有出口：这行字只是说明，不是按钮，别给底色和指针 */
 .card-link.blocked-link {
     color: var(--ink-3);
-    font-weight: 500;
+    font-weight: 400;
     pointer-events: none;
     cursor: default;
-}
-
-/* 底栏右侧的动作组：复制链接 / 报失效 / 去看看，三者共处一行 */
-.card-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    flex: 0 0 auto;
-}
-
-/* 复制链接跟品牌名旁那个复制钮一样，鼠标经过才浮现；触屏没有 hover，
-   留着只会挤占「去看看」的位置（长按链接本来就能复制） */
-.report-btn {
-    opacity: 0.75;
-    flex: 0 0 auto;
-}
-
-/* 窄屏（基本就是手机）长按链接就能复制，别让这个图标再挤「去看看」 */
-@media (max-width: 640px) {
-    .card-actions .copy-btn { display: none; }
-}
-
-.report-btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 19px;
-    height: 19px;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 2px;
-    background: transparent;
-    color: var(--ink-3);
-    cursor: pointer;
-    transition: opacity 0.16s, color 0.16s, background 0.16s, border-color 0.16s;
-}
-
-.report-btn::after {
-    content: '';
-    position: absolute;
-    inset: -6px;
-}
-
-.report-btn svg { display: block; width: 13px; height: 13px; }
-
-.report-btn:hover { opacity: 1; color: var(--stamp); border-color: var(--stamp-30); }
-
-.report-btn.is-done {
-    opacity: 1;
-    color: var(--paper);
-    background: var(--stamp);
-    border-color: var(--stamp);
 }
 
 /* 微信内主按钮是「复制链接」：button 要摘掉默认外框，长得和 a 一样 */
@@ -1258,217 +1206,6 @@ nav button.active .nav-count { opacity: 0.72; }
     background: transparent;
     cursor: pointer;
     font-family: inherit;
-}
-
-/* 封杀按钮：跟报失效那面小旗同一套尺寸与命中区，挨着放不会打架 */
-.block-btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    width: 19px;
-    height: 19px;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 2px;
-    background: transparent;
-    color: var(--ink-3);
-    opacity: 0.75;
-    cursor: pointer;
-    transition: opacity 0.16s, color 0.16s, background 0.16s, border-color 0.16s;
-}
-
-.block-btn::after { content: ''; position: absolute; inset: -6px; }
-
-.block-btn svg { display: block; width: 13px; height: 13px; }
-
-.block-btn:hover { opacity: 1; color: var(--stamp); border-color: var(--stamp-30); }
-
-/* 手机上底栏已经很挤，封杀入口留给页脚那个（手机上也能填） */
-@media (max-width: 640px) {
-    .block-btn { display: none; }
-}
-
-/* --- 链接反馈清单 --- */
-.report-list { display: flex; flex-direction: column; gap: 8px; }
-
-.report-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--rule-2);
-}
-
-.report-row:last-child { border-bottom: 0; padding-bottom: 0; }
-
-.report-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
-
-.report-ep {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--stamp);
-    letter-spacing: 0.02em;
-}
-
-.report-name { font-size: 12.5px; color: var(--ink); }
-
-.report-url {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--ink-3);
-    word-break: break-all;
-    line-height: 1.5;
-}
-
-.report-del {
-    flex: 0 0 auto;
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    background: transparent;
-    color: var(--ink-3);
-    font-size: 14px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.report-del:hover { color: var(--stamp); border-color: var(--stamp-30); }
-
-.report-empty { color: var(--ink-3); font-size: 12.5px; line-height: 1.8; }
-
-/* 弹窗底部三个按钮要对齐成一行，别让「关闭」撑满整条 */
-.report-footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-}
-
-.report-footer .ghost-btn { height: 34px; padding: 0 11px; font-size: 12px; }
-
-.report-footer .confirm-btn {
-    width: auto;
-    flex: 0 0 auto;
-    height: 34px;
-    padding: 0 18px;
-    font-size: 12.5px;
-}
-
-/* --- 封杀名单弹窗 --- */
-/* 免责声明那套段落左边线在这里不需要，重新起一段 */
-.block-tip {
-    margin: 0 0 12px;
-    padding-left: 0;
-    border-left: 0;
-    font-size: 12px;
-    line-height: 1.75;
-    color: var(--ink-2);
-}
-
-.block-form { display: flex; flex-direction: column; gap: 9px; }
-
-.bf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-
-.bf-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-
-.bf-field > span {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
-    color: var(--ink-3);
-}
-
-.bf-field input,
-.bf-field textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 7px 9px;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    background: var(--card);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 12.5px;
-    line-height: 1.6;
-    resize: vertical;
-    transition: border-color 0.16s, background 0.16s;
-}
-
-.bf-field input::placeholder,
-.bf-field textarea::placeholder { color: var(--ink-3); opacity: 0.7; }
-
-.bf-field input:focus,
-.bf-field textarea:focus {
-    outline: none;
-    border-color: var(--ink-3);
-    background: #FFF;
-}
-
-.bf-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.bf-hint { font-size: 10.5px; line-height: 1.5; color: var(--ink-3); }
-
-.bf-actions .confirm-btn {
-    width: auto;
-    flex: 0 0 auto;
-    height: 30px;
-    padding: 0 15px;
-    font-size: 12px;
-}
-
-.block-body {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--rule-2);
-}
-
-.block-row .report-name { font-weight: 600; }
-
-/* 原因是重点，用印泥红；不用等宽字体，中文读着更顺 */
-.block-reason {
-    font-family: var(--sans);
-    font-size: 11.5px;
-    line-height: 1.65;
-    color: var(--stamp);
-    word-break: break-word;
-    white-space: normal;
-}
-
-.block-src {
-    flex: 0 0 auto;
-    padding: 1px 5px;
-    border: 1px dashed var(--rule);
-    border-radius: 2px;
-    font-family: var(--mono);
-    font-size: 9.5px;
-    color: var(--ink-3);
-    letter-spacing: 0.04em;
-}
-
-.block-note {
-    margin: 12px 0 0;
-    padding-left: 0;
-    border-left: 0;
-    font-size: 11px;
-    line-height: 1.75;
-    color: var(--ink-3);
-}
-
-.block-note code {
-    padding: 1px 4px;
-    border-radius: 2px;
-    background: var(--paper-2);
-    font-family: var(--mono);
-    font-size: 10.5px;
 }
 
 /* ==========================================================
@@ -2117,11 +1854,6 @@ nav button.active .nav-count { opacity: 0.72; }
     .modal-footer { padding: 0 16px 16px; }
     .confirm-btn { height: 40px; font-size: 13px; }
 
-    /* 手机上两列输入各剩 150px，字一长就折；改成一列 */
-    .bf-row { grid-template-columns: 1fr; }
-    .bf-actions { align-items: flex-start; }
-    .bf-hint { max-width: 60%; }
-
     .image-preview-modal { padding: 12px; }
     .image-preview-content img { max-width: 96vw; max-height: 78vh; }
     .close-preview-btn { top: -38px; }
@@ -2167,7 +1899,4 @@ nav button.active .nav-count { opacity: 0.72; }
 @supports (-webkit-touch-callout: none) {
     .search-field input { font-size: 16px; }
     .search-field input::placeholder { font-size: 13px; }
-    /* 封杀表单同理，否则一点输入框整页被放大 */
-    .bf-field input,
-    .bf-field textarea { font-size: 16px; }
 }
