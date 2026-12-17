@@ -1540,7 +1540,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 蓝牙耳机(Q11)|魔声|3C数码|粉丝反馈官方下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=iH518KzZft|||
 
-全玻璃养生壶|九阳|厨房用具|粉丝推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=icgLG4YYQm|images/ep101/b.webp|399|
+全玻璃养生壶(18WY20R)|九阳|厨房用具|粉丝推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=icgLG4YYQm|images/ep101/b.webp|399|淘宝有售卖
 
 溜娃神器(价格适中)|可爱可亲|母婴用品|粉丝推荐|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=hKzAf21TZG|images/ep101/c.webp|155|可折叠
 
@@ -1882,6 +1882,23 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 香料小店|秋香姑娘优选|烹饪食材|粉丝分享|淘宝|https://m.tb.cn/h.jkuVeDzKb7UsdlF||8.73-36.3|第六十七期提及
 
+第一百二十三期|https://www.bilibili.com/video/BV1ePmozXEXc/
+
+冬季袜子|诸暨市春姿媛服饰有限公司|服饰鞋包|粉丝分享|1688|https://qr.1688.com/s/omkkwHsn|images/ep123/a.webp|5.5|
+
+厚鞋子|PANSY|服饰鞋包|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Qczdjn1u8N|images/ep123/b.webp|164|
+
+暖宝宝|萱草|个人护理|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=hJZO076vA7|images/ep123/c.webp|12.9|
+
+暖贴|喜暖|家居日用|粉丝分享|||images/ep57/b.webp||第五十七期提及
+
+暖宝宝|网驰|个人护理|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=YkBI31S8mB|images/ep123/c1.webp|5.91|
+
+马桶刷||家居日用|粉丝分享|拼多多||images/ep123/d.webp||网上搜索"浮石马桶清洁棒"
+
+围脖|米洛暖品阁|服饰鞋包|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=HKMDSmjwQb|images/ep123/e.webp|11.68|
+
+丁腈手套|英科医疗|个人护理|粉丝分享官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=dxMu7Tsgr9|images/ep123/f.webp||
 
 
 
