@@ -1900,11 +1900,25 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 丁腈手套|英科医疗|个人护理|粉丝分享官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=dxMu7Tsgr9|images/ep123/f.webp||
 
+第一百二十四期|https://www.bilibili.com/video/BV1pYUYzzEoF/
 
+小马扎|小圆塘渔具店|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=MfmtN8Fwkg|images/ep124/a.webp|8.98|
 
+打底衫|大彦纺织厂服饰|服饰鞋包|粉丝分享|抖音||||
 
+瑜伽服|泉州市远徒体育用品有限公司|服饰鞋包|粉丝分享|1688|||3.59-88|
 
+削皮刀|雄光牌加厚削皮刀|家居日用|粉丝分享|拼多多||images/ep124/b.webp||
 
+挡风被|库优乐电动车装备旗舰店|汽车用品|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=wvsIeDIdTR||15.9-35.5|
+
+封窗膜|悦品梵官方旗舰店|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=OGNtKfsk9X|images/ep124/c.webp|7.8|
+
+不锈钢晾衣绳|拖车绳之家|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=DrFfE52EO6|images/ep124/d.webp|5.79|
+
+钢丝绳|奥泰不锈钢|五金工具|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=bnwMrOPakE|images/ep124/e.webp|0.89|
+
+记号笔|壹笔良品|文具办公|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Deqp8JTyzT|images/ep124/f.webp|2.39|
 
 
 
