@@ -1920,10 +1920,37 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 记号笔|壹笔良品|文具办公|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Deqp8JTyzT|images/ep124/f.webp|2.39|
 
+第一百二十五期|https://www.bilibili.com/video/BV12QSMzVEN1/?
 
+洗碗机(小海贝)|Haier海尔洗碗机旗舰店|家用电器|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=KimdtcG79q|images/ep125/a.webp|2799|桌面上用的
 
+洗地机(s3max)|云鲸|家用电器|粉丝分享|淘宝|https://m.tb.cn/h.jzRX38X4nxSrLys|images/ep125/b.webp|1698.9|
 
+擦窗户机器人(mini2)|科沃斯|家用电器|粉丝分享官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=3jCTQwxDOG|images/ep125/c.webp||
 
+男装|浅蓝出品专注品质男装8年专业团队|服饰鞋包|粉丝分享|淘宝|https://m.tb.cn/h.jACi4ZKkJNbRXTx||2.9-1438|(外贸尾单：纯棉和压胶衣服)
+
+袜子|远方户外 3双免邮|服饰鞋包|粉丝分享|淘宝|https://m.tb.cn/h.QZquBuKFB6gBbls||3-90|
+
+蛋白粉|西子保健食品专营店|营养保健|粉丝分享|淘宝|https://m.tb.cn/h.jACOXvWWJo3zRzO ||64.4-1248.15|有活动
+
+牛奶|北亩时倾乳品旗舰店|食品饮料|粉丝分享|淘宝|https://m.tb.cn/h.QZqByqO9VjSP5J2||26.9-39.9|现封
+
+箱包|古朴家良品|服饰鞋包|粉丝分享|淘宝|https://m.tb.cn/h.jBVZL6KhzFrZ2q5||0.3-138|外贸尾单
+
+随身包|宏途休闲运动包铺|服饰鞋包|粉丝分享|淘宝|https://m.tb.cn/h.jBVXxkPn5YkvLYW||78-268|
+
+文件夹|得力办公文具尚诚店|文具办公|粉丝分享|淘宝|https://m.tb.cn/h.jBV3o14amhwaWES||0.28-102|
+
+文件夹|阳一优品文具|文具办公|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=9JXKPkRxjG|images/ep125/d.webp|15.24|
+
+货架|合顺办公家具|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=gdmXsaybgu|images/ep125/e.webp|119.75|非工厂货架
+
+货架|三箭家具旗舰店|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=YToVDjEHjB|images/ep125/f.webp|17.65|
+
+磁力搅拌器|雾屿寻香|家用电器|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=ZBBcOXdKc6|images/ep125/g.webp|41.79|两家都是同一个老板
+
+磁力搅拌器|桓海工贸|家用电器|粉丝分享|淘宝|https://m.tb.cn/h.jAyhVPPkRZhl87E|images/ep125/g.webp|31.6|两家都是同一个老板
 
 
 
