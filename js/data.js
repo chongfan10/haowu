@@ -1966,7 +1966,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 秋衣秋裤|江阴静体天心服饰有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/oneiRzcL||21-138|第一把二十期提及
 
-连体衣|安阳高新区俏乐虎制衣厂(安阳禧贝服饰有限公司)|服饰鞋包|粉丝分享|拼多多|https://qr.1688.com/s/NTAvcIxA||12.8-159|
+连体衣|安阳高新区俏乐虎制衣厂(安阳禧贝服饰有限公司)|服饰鞋包|粉丝分享|1688|https://qr.1688.com/s/NTAvcIxA||12.8-159|
 
 洗鞋机|海尔(F573)|家用电器|粉丝分享官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=dbjId8k3Wx|images/ep126/c.webp||
 
