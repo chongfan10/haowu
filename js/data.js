@@ -1848,7 +1848,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 第一百二十期|https://www.bilibili.com/video/BV17Bnh6gEvQ/
 
-秋衣、秋裤|江阴静体天心服饰有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/oneiRzcL||21-138|
+秋衣秋裤|江阴静体天心服饰有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/oneiRzcL||21-138|
 
 男装|广州允石服饰有限公司|服饰内衣|UP推荐|1688|https://qr.1688.com/s/4FJAkBo7||21-569|
 
@@ -1920,7 +1920,7 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 记号笔|壹笔良品|文具办公|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=Deqp8JTyzT|images/ep124/f.webp|2.39|
 
-第一百二十五期|https://www.bilibili.com/video/BV12QSMzVEN1/?
+第一百二十五期|https://www.bilibili.com/video/BV12QSMzVEN1/
 
 洗碗机(小海贝)|Haier海尔洗碗机旗舰店|家用电器|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=KimdtcG79q|images/ep125/a.webp|2799|桌面上用的
 
@@ -1952,9 +1952,23 @@ ABS洞洞板|FaSoLa|家居日用|粉丝分享|拼多多|https://mobile.yangkeduo
 
 磁力搅拌器|桓海工贸|家用电器|粉丝分享|淘宝|https://m.tb.cn/h.jAyhVPPkRZhl87E|images/ep125/g.webp|31.6|两家都是同一个老板
 
+第一百二十六期|https://www.bilibili.com/video/BV1hR2TzrEnN/
 
+头盔|野马|运动户外|粉丝分享|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=DeY508kTk9||66.3-588|
 
+万向轮小凳子|鑫海家具工厂店|家居日用|粉丝分享|淘宝|https://m.tb.cn/h.QbINbdtVIrnTI2Q|images/ep126/a.webp|18.6|
 
+万向轮小凳子(靠垫)|Uncle Cream|家居日用|粉丝分享|淘宝|https://m.tb.cn/h.jA4DRXUsQ2wFvJ7|images/ep126/b.webp|78.3|
+
+内裤 秋衣秋裤|绍兴洛书服饰有限公司|服饰鞋包|粉丝分享|1688|https://qr.1688.com/s/UO2bOhJH||3.49-62.5|
+
+秋衣秋裤|青岛初棉纺织服饰有限公司|服饰鞋包|粉丝分享|1688|https://qr.1688.com/s/Kthasdmv||34.9-123.5|
+
+秋衣秋裤|江阴静体天心服饰有限公司|服饰内衣|粉丝分享|1688|https://qr.1688.com/s/oneiRzcL||21-138|第一把二十期提及
+
+连体衣|安阳高新区俏乐虎制衣厂(安阳禧贝服饰有限公司)|服饰鞋包|粉丝分享|拼多多|https://qr.1688.com/s/NTAvcIxA||12.8-159|
+
+洗鞋机|海尔(F573)|家用电器|粉丝分享官网下架|拼多多|https://mobile.yangkeduo.com/mall_page.html?ps=dbjId8k3Wx|images/ep126/c.webp||
 
 
 
